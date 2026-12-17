@@ -937,6 +937,50 @@
             return await putRes.json();
         }
 
+        async function ghDeleteFile(repo, branch, token, filePath, message) {
+            const apiUrl = `https://api.github.com/repos/${repo}/contents/${filePath}`;
+            const headers = {
+                "Authorization": `Bearer ${token}`,
+                "Accept": "application/vnd.github+json",
+                "Content-Type": "application/json"
+            };
+
+            const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
+            if (!getRes.ok) {
+                if (getRes.status === 404) return false;
+                const errText = await getRes.text();
+                throw new Error(`GitHub GET error (${getRes.status}): ${errText}`);
+            }
+
+            const getJson = await getRes.json();
+            if (!getJson || !getJson.sha) return false;
+
+            const delRes = await fetch(apiUrl, {
+                method: "DELETE",
+                headers,
+                body: JSON.stringify({
+                    message,
+                    sha: getJson.sha,
+                    branch
+                })
+            });
+
+            if (!delRes.ok) {
+                const errText = await delRes.text();
+                throw new Error(`GitHub DELETE error (${delRes.status}): ${errText}`);
+            }
+            return true;
+        }
+
+        function extractRepoUploadPath(url, repo, branch) {
+            if (!url || !repo) return null;
+            const prefix = `https://raw.githubusercontent.com/${repo}/${branch}/`;
+            if (url.startsWith(prefix)) {
+                return decodeURIComponent(url.slice(prefix.length).split("?")[0]);
+            }
+            return null;
+        }
+
         async function syncItemsToGitHub(silent = false) {
             const cfg = getGitHubConfig();
             if (!cfg.token || !cfg.repo) {
@@ -1407,9 +1451,34 @@
                     }
                     renderContent();
                     renderAdminList();
+
+                    const ghCfg = getGitHubConfig();
+                    let fileDeleteFailed = false;
+                    if (target && target.url && ghCfg.token && ghCfg.repo) {
+                        const uploadPath = extractRepoUploadPath(target.url, ghCfg.repo, ghCfg.branch);
+                        if (uploadPath) {
+                            try {
+                                await ghDeleteFile(
+                                    ghCfg.repo,
+                                    ghCfg.branch,
+                                    ghCfg.token,
+                                    uploadPath,
+                                    `Delete ${target.fileName || uploadPath} via KING DULA 2M Admin`
+                                );
+                            } catch (err) {
+                                console.error("GitHub file delete error:", err);
+                                fileDeleteFailed = true;
+                            }
+                        }
+                    }
+
                     try {
                         await syncItemsToGitHub(true);
-                        showToast("Deleted & synced to GitHub.");
+                        if (fileDeleteFailed) {
+                            showToast("Item removed; file delete on GitHub failed.", true);
+                        } else {
+                            showToast("Deleted & synced to GitHub.");
+                        }
                     } catch (err) {
                         showToast("Deleted locally (GitHub sync failed).", true);
                     }
@@ -1538,6 +1607,7 @@
             }
 
             resetClearAllButton();
+            const previousItems = [...items];
             items = [];
             saveItems();
             try {
@@ -1547,6 +1617,27 @@
             }
             renderContent();
             renderAdminList();
+
+            const ghCfg = getGitHubConfig();
+            if (ghCfg.token && ghCfg.repo) {
+                for (const prev of previousItems) {
+                    const uploadPath = extractRepoUploadPath(prev.url, ghCfg.repo, ghCfg.branch);
+                    if (uploadPath) {
+                        try {
+                            await ghDeleteFile(
+                                ghCfg.repo,
+                                ghCfg.branch,
+                                ghCfg.token,
+                                uploadPath,
+                                `Delete ${prev.fileName || uploadPath} via Clear All`
+                            );
+                        } catch (err) {
+                            console.warn("Failed to remove uploaded file during Clear All:", err);
+                        }
+                    }
+                }
+            }
+
             try {
                 await syncItemsToGitHub(true);
                 showToast("Cleared & synced to GitHub.");
