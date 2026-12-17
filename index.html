@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>KING DULA 2M | Free Fire Optimization • Custom Apps • Config Files</title>
+
+    <!-- Fonts: Orbitron (Esports Display), Rajdhani (Gaming UI), Inter (Clean Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Orbitron', 'sans-serif'],
+                        gaming: ['Rajdhani', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#050507',
+                        crimson: '#ff1e38',
+                        cyanNeon: '#00f0ff',
+                        emeraldNeon: '#00ff66',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Core Dark Obsidian Theme (#050507) with safe overflow (never 100vw) */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            background-color: #050507;
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            max-width: 100%;
+            overflow-x: clip;
+            -webkit-tap-highlight-color: rgba(255, 30, 56, 0.25);
+        }
+
+        /* Ensure interactive elements respond immediately to mobile taps & desktop clicks */
+        button, a, input, select, textarea, [role="button"] {
+            touch-action: manipulation;
+        }
+
+        /* Decorative background layers: ALWAYS pointer-events: none and behind content */
+        .ambient-bg-photo {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 35%;
+            opacity: 0.13;
+            pointer-events: none !important;
+            user-select: none;
+            z-index: -40;
+            filter: saturate(1.1) contrast(1.08);
+        }
+
+        .ambient-vignette {
+            position: fixed;
+            inset: 0;
+            pointer-events: none !important;
+            user-select: none;
+            z-index: -30;
+            background:
+                radial-gradient(circle at 50% 20%, rgba(5, 5, 7, 0.35) 0%, #050507 82%),
+                linear-gradient(180deg, rgba(5, 5, 7, 0.55) 0%, rgba(5, 5, 7, 0.86) 55%, #050507 100%);
+        }
+
+        #matrixCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -20;
+            opacity: 0.14;
+            pointer-events: none !important;
+            user-select: none;
+        }
+
+        .glow-orb-crimson {
+            position: fixed;
+            width: 380px;
+            height: 380px;
+            background: radial-gradient(circle, rgba(255, 30, 56, 0.15), transparent 70%);
+            top: -120px;
+            right: -100px;
+            z-index: -10;
+            filter: blur(65px);
+            pointer-events: none !important;
+            user-select: none;
+        }
+
+        .glow-orb-cyan {
+            position: fixed;
+            width: 360px;
+            height: 360px;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.11), transparent 70%);
+            bottom: -110px;
+            left: -100px;
+            z-index: -10;
+            filter: blur(65px);
+            pointer-events: none !important;
+            user-select: none;
+        }
+
+        /* Section ambient texture: strictly pointer-events: none and z-index: 0 */
+        .section-bg-texture {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 42%;
+            transform: scale(1.1);
+            opacity: 0.11;
+            pointer-events: none !important;
+            user-select: none;
+            z-index: 0;
+            -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 20%, transparent 95%);
+            mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 20%, transparent 95%);
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(160deg, rgba(16, 19, 28, 0.78), rgba(8, 10, 15, 0.92));
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 1rem;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255, 30, 56, 0.55);
+            box-shadow: 0 12px 30px rgba(255, 30, 56, 0.15);
+        }
+
+        .glass-card-app:hover {
+            border-color: rgba(0, 240, 255, 0.55);
+            box-shadow: 0 12px 30px rgba(0, 240, 255, 0.14);
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050507; }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #ff1e38, #00f0ff);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#ff1e38]/35 selection:text-white">
+
+    <!-- Decorative Ambient Background Layers (All pointer-events: none) -->
+    <img
+        src="./1000048364.jpg"
+        alt=""
+        aria-hidden="true"
+        class="ambient-bg-photo"
+        onerror="this.style.display='none';"
+    >
+    <div class="ambient-vignette" aria-hidden="true"></div>
+    <canvas id="matrixCanvas" aria-hidden="true"></canvas>
+    <div class="glow-orb-crimson" aria-hidden="true"></div>
+    <div class="glow-orb-cyan" aria-hidden="true"></div>
+
+    <!-- ===================================== -->
+    <!-- NAVBAR                                -->
+    <!-- ===================================== -->
+    <header class="sticky top-0 z-40 bg-[#050507]/85 backdrop-blur-xl border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-3">
+                <!-- Brand Logo -->
+                <a href="#top" class="flex items-center gap-2.5 group shrink-0 py-1">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#ff1e38] to-[#00f0ff] p-[1.5px] shadow-[0_0_16px_rgba(255,30,56,0.35)]">
+                        <div class="w-full h-full rounded-[10px] bg-[#050507] flex items-center justify-center">
+                            <i class="fa-solid fa-fire text-[#ff1e38] text-sm group-hover:text-[#00f0ff] transition-colors"></i>
+                        </div>
+                    </div>
+                    <span class="font-display font-black text-base sm:text-lg tracking-wider text-white">
+                        KING DULA <span class="text-[#ff1e38] drop-shadow-[0_0_10px_rgba(255,30,56,0.65)]">2M</span>
+                    </span>
+                </a>
+
+                <!-- Center Nav Links (Desktop) -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+                    <a href="#appsSection" class="hover:text-[#00f0ff] transition-colors py-2">Apps</a>
+                    <a href="#filesSection" class="hover:text-[#ff1e38] transition-colors py-2">Files</a>
+                    <a href="#socials" class="hover:text-[#00ff66] transition-colors py-2">Socials</a>
+                </nav>
+
+                <!-- Admin Button -->
+                <button
+                    type="button"
+                    id="openAdminBtn"
+                    onclick="openAdminModal()"
+                    class="relative z-10 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-[#ff1e38]/25 active:scale-95 border border-white/15 hover:border-[#ff1e38]/65 text-white text-xs sm:text-sm font-semibold tracking-wide transition-all flex items-center gap-2 cursor-pointer"
+                >
+                    <i class="fa-solid fa-lock text-[#ff1e38] text-xs"></i>
+                    <span>Admin</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================== -->
+    <!-- MAIN CONTENT                          -->
+    <!-- ===================================== -->
+    <main id="top" class="flex-grow relative z-10">
+
+        <!-- HERO SECTION (Full-Bleed banner.webp) -->
+        <section class="relative w-full overflow-hidden border-b border-white/10">
+            <!-- Full-bleed banner.webp background (pointer-events: none) -->
+            <div class="absolute inset-0 bg-gradient-to-br from-[#0b0d14] via-[#15080d] to-[#050507] pointer-events-none select-none z-0">
+                <img
+                    src="./banner.webp"
+                    alt="KING DULA 2M Banner"
+                    class="w-full h-full object-cover object-center opacity-50 pointer-events-none select-none"
+                    onerror="this.style.display='none';"
+                >
+            </div>
+
+            <!-- Cinematic Dark Gradient Overlays (pointer-events: none) -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#050507] via-[#050507]/65 to-[#050507]/45 pointer-events-none select-none z-0"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-[#050507]/85 via-transparent to-[#050507]/85 pointer-events-none select-none z-0"></div>
+
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28 text-center">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/15 backdrop-blur-md text-xs font-medium text-[#00ff66] mb-6">
+                    <span class="w-2 h-2 rounded-full bg-[#00ff66] animate-pulse"></span>
+                    <span>Official Free Fire &amp; Hacker Optimization Hub</span>
+                </div>
+
+                <h1 class="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-wider text-white drop-shadow-[0_0_24px_rgba(255,30,56,0.35)]">
+                    KING DULA <span class="text-[#ff1e38]">2M</span>
+                </h1>
+
+                <p class="font-gaming text-lg sm:text-2xl text-slate-200 tracking-wide mt-4 max-w-2xl mx-auto">
+                    Free Fire Optimization <span class="text-[#ff1e38] mx-1">•</span> Custom Apps <span class="text-[#00f0ff] mx-1">•</span> Config Files
+                </p>
+
+                <!-- CTA + Social Buttons -->
+                <div class="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+                    <a
+                        href="#downloads"
+                        class="px-6 py-3 rounded-xl bg-gradient-to-r from-[#ff1e38] to-[#d90f2b] text-white font-semibold text-sm tracking-wide shadow-[0_0_24px_rgba(255,30,56,0.45)] hover:brightness-110 active:scale-95 transition-all flex items-center gap-2"
+                    >
+                        <i class="fa-solid fa-download"></i>
+                        <span>Explore Downloads</span>
+                    </a>
+
+                    <a
+                        href="https://www.youtube.com/@king_dula_2m"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="px-5 py-3 rounded-xl bg-[#ff1e38]/15 hover:bg-[#ff1e38]/30 active:scale-95 border border-[#ff1e38]/55 text-white text-sm font-semibold shadow-[0_0_18px_rgba(255,30,56,0.2)] hover:shadow-[0_0_24px_rgba(255,30,56,0.4)] transition-all flex items-center gap-2"
+                    >
+                        <i class="fa-brands fa-youtube text-[#ff1e38] text-lg"></i>
+                        <span>YouTube</span>
+                    </a>
+
+                    <a
+                        href="https://www.tiktok.com/@kingdula2m"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="px-5 py-3 rounded-xl bg-[#00f0ff]/12 hover:bg-[#00f0ff]/25 active:scale-95 border border-[#00f0ff]/55 text-white text-sm font-semibold shadow-[0_0_18px_rgba(0,240,255,0.2)] hover:shadow-[0_0_24px_rgba(0,240,255,0.4)] transition-all flex items-center gap-2"
+                    >
+                        <i class="fa-brands fa-tiktok text-[#00f0ff] text-base"></i>
+                        <span>TikTok</span>
+                    </a>
+
+                    <a
+                        href="https://wa.me/94787535242?text=Hi%20King%20Dula%202M%20%F0%9F%94%A5"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="px-5 py-3 rounded-xl bg-[#00ff66]/12 hover:bg-[#00ff66]/25 active:scale-95 border border-[#00ff66]/55 text-white text-sm font-semibold shadow-[0_0_18px_rgba(0,255,102,0.18)] hover:shadow-[0_0_24px_rgba(0,255,102,0.38)] transition-all flex items-center gap-2"
+                    >
+                        <i class="fa-brands fa-whatsapp text-[#00ff66] text-lg"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================== -->
+        <!-- DOWNLOADS HUB (Tabs, Search & Brands) -->
+        <!-- ===================================== -->
+        <section id="downloads" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6">
+            <!-- Subtle blended background texture (Cyber Lock) -->
+            <img src="./1000037035.png" alt="" aria-hidden="true" class="section-bg-texture" onerror="this.style.display='none';">
+
+            <div class="relative z-10 space-y-5">
+                <!-- Category Tabs + Search Bar -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <!-- Tabs: ALL | APPS | FILES -->
+                    <div role="tablist" aria-label="Category Tabs" class="inline-flex p-1 rounded-xl bg-white/5 border border-white/10 backdrop-blur-md self-start">
+                        <button
+                            type="button"
+                            role="tab"
+                            data-tab="ALL"
+                            onclick="setTab('ALL')"
+                            class="filter-tab-btn px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold bg-[#ff1e38] text-white shadow-[0_0_14px_rgba(255,30,56,0.4)] transition-all cursor-pointer"
+                        >
+                            ALL
+                        </button>
+                        <button
+                            type="button"
+                            role="tab"
+                            data-tab="App"
+                            onclick="setTab('App')"
+                            class="filter-tab-btn px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all cursor-pointer"
+                        >
+                            APPS
+                        </button>
+                        <button
+                            type="button"
+                            role="tab"
+                            data-tab="File"
+                            onclick="setTab('File')"
+                            class="filter-tab-btn px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all cursor-pointer"
+                        >
+                            FILES
+                        </button>
+                    </div>
+
+                    <!-- Search Bar -->
+                    <div class="relative w-full md:w-96">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm pointer-events-none"></i>
+                        <input
+                            type="search"
+                            id="searchInput"
+                            oninput="renderContent()"
+                            placeholder="Search apps, configs, DPI, or brand..."
+                            class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-[#0c0e16]/90 border border-white/15 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-[#00f0ff] transition-colors backdrop-blur-md"
+                        >
+                    </div>
+                </div>
+
+                <!-- Phone Brand Filter Chips -->
+                <div>
+                    <div class="flex items-center gap-2 text-xs font-medium text-slate-400 mb-2.5 uppercase tracking-wider">
+                        <i class="fa-solid fa-mobile-screen-button text-[#00f0ff]"></i>
+                        <span>Filter by Phone Brand (පෝන් වර්ගය අනුව)</span>
+                    </div>
+                    <div id="brandFilters" class="flex gap-2 overflow-x-auto no-scrollbar pb-2">
+                        <!-- Dynamically populated via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================== -->
+        <!-- APPS SECTION                          -->
+        <!-- ===================================== -->
+        <section id="appsSection" class="relative z-10 overflow-hidden py-8 sm:py-10">
+            <!-- Subtle blended background texture (Anonymous Mask) -->
+            <img src="./1000047720.png" alt="" aria-hidden="true" class="section-bg-texture" onerror="this.style.display='none';">
+
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-[#00f0ff]/12 border border-[#00f0ff]/35 flex items-center justify-center text-[#00f0ff]">
+                            <i class="fa-brands fa-android text-lg"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-display font-bold text-lg sm:text-xl text-white tracking-wide">
+                                CUSTOM <span class="text-[#00f0ff]">APPS</span>
+                            </h2>
+                            <p class="text-xs text-slate-400">Free Fire boosters, sensitivity &amp; utility APKs</p>
+                        </div>
+                    </div>
+                    <span id="appsCountBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-[#00f0ff]/12 text-[#00f0ff] border border-[#00f0ff]/30">
+                        0
+                    </span>
+                </div>
+
+                <div id="appsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+                <div id="appsEmpty" class="hidden glass-card p-10 text-center">
+                    <i class="fa-solid fa-cube text-3xl text-slate-500 mb-3"></i>
+                    <p class="text-slate-300 font-medium">No apps match your current filter.</p>
+                    <p class="text-xs text-slate-500 mt-1">Try another phone brand, clear search, or add an App in Admin.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================== -->
+        <!-- FILES SECTION                         -->
+        <!-- ===================================== -->
+        <section id="filesSection" class="relative z-10 overflow-hidden py-8 sm:py-12">
+            <!-- Subtle blended background texture (Anonymous Suit) -->
+            <img src="./1000037034.jpg" alt="" aria-hidden="true" class="section-bg-texture" onerror="this.style.display='none';">
+
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-[#ff1e38]/12 border border-[#ff1e38]/35 flex items-center justify-center text-[#ff1e38]">
+                            <i class="fa-solid fa-file-code text-lg"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-display font-bold text-lg sm:text-xl text-white tracking-wide">
+                                CONFIG <span class="text-[#ff1e38]">FILES</span>
+                            </h2>
+                            <p class="text-xs text-slate-400">Device-specific FPS configs, scripts &amp; optimization packs</p>
+                        </div>
+                    </div>
+                    <span id="filesCountBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-[#ff1e38]/12 text-[#ff1e38] border border-[#ff1e38]/30">
+                        0
+                    </span>
+                </div>
+
+                <div id="filesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+                <div id="filesEmpty" class="hidden glass-card p-10 text-center">
+                    <i class="fa-solid fa-folder-open text-3xl text-slate-500 mb-3"></i>
+                    <p class="text-slate-300 font-medium">No config files match your current filter.</p>
+                    <p class="text-xs text-slate-500 mt-1">Try selecting All Brands or add a File in Admin.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================== -->
+    <!-- FOOTER                                -->
+    <!-- ===================================== -->
+    <footer id="socials" class="relative z-10 overflow-hidden border-t border-white/10 bg-[#050507]/90 mt-8">
+        <!-- Subtle blended background texture (Fedora Shadow) -->
+        <img src="./1000039381.png" alt="" aria-hidden="true" class="section-bg-texture" onerror="this.style.display='none';">
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="text-center sm:text-left">
+                <div class="font-display font-bold text-base tracking-wider text-white">
+                    KING DULA <span class="text-[#ff1e38]">2M</span>
+                </div>
+                <p class="text-xs text-slate-500 mt-1">
+                    © <span id="year">2026</span> KING DULA 2M. All rights reserved.
+                </p>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a
+                    href="https://www.youtube.com/@king_dula_2m"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="YouTube"
+                    class="w-11 h-11 rounded-xl bg-white/5 hover:bg-[#ff1e38]/20 border border-white/10 hover:border-[#ff1e38]/60 flex items-center justify-center text-slate-200 hover:text-[#ff1e38] transition-all"
+                >
+                    <i class="fa-brands fa-youtube text-lg"></i>
+                </a>
+                <a
+                    href="https://www.tiktok.com/@kingdula2m"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="TikTok"
+                    class="w-11 h-11 rounded-xl bg-white/5 hover:bg-[#00f0ff]/20 border border-white/10 hover:border-[#00f0ff]/60 flex items-center justify-center text-slate-200 hover:text-[#00f0ff] transition-all"
+                >
+                    <i class="fa-brands fa-tiktok text-base"></i>
+                </a>
+                <a
+                    href="https://wa.me/94787535242?text=Hi%20King%20Dula%202M%20%F0%9F%94%A5"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="WhatsApp"
+                    class="w-11 h-11 rounded-xl bg-white/5 hover:bg-[#00ff66]/20 border border-white/10 hover:border-[#00ff66]/60 flex items-center justify-center text-slate-200 hover:text-[#00ff66] transition-all"
+                >
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================== -->
+    <!-- ADMIN MODAL (Login + Direct Upload)   -->
+    <!-- ===================================== -->
+    <div
+        id="adminModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="adminModalTitle"
+        onclick="handleModalBackdropClick(event)"
+        class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto"
+    >
+        <div class="glass-card w-full max-w-lg p-6 border border-white/15 my-auto shadow-2xl">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
+                <div>
+                    <h3 id="adminModalTitle" class="font-display font-bold text-lg text-white">
+                        ADMIN <span class="text-[#ff1e38]">PANEL</span>
+                    </h3>
+                    <p id="adminSub" class="text-xs text-slate-400 mt-0.5">Enter password to manage Apps &amp; Files</p>
+                </div>
+                <button
+                    type="button"
+                    id="closeAdminBtn"
+                    onclick="closeAdminModal()"
+                    aria-label="Close Admin Modal"
+                    class="w-9 h-9 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Login View -->
+            <form id="loginForm" onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label for="adminPwdInput" class="block text-xs font-medium text-slate-300 mb-1.5">Admin Password</label>
+                    <div class="relative">
+                        <input
+                            type="password"
+                            id="adminPwdInput"
+                            required
+                            autocomplete="current-password"
+                            placeholder="Enter admin password"
+                            class="w-full px-4 py-2.5 pr-11 rounded-xl bg-[#050507] border border-white/15 text-white text-sm focus:outline-none focus:border-[#ff1e38]"
+                        >
+                        <button
+                            type="button"
+                            id="togglePwdBtn"
+                            onclick="togglePasswordVisibility()"
+                            aria-label="Toggle Password Visibility"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1 cursor-pointer"
+                        >
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                    <p id="loginErr" class="hidden text-xs text-[#ff1e38] mt-1.5">Incorrect password. Try again.</p>
+                </div>
+                <button
+                    type="submit"
+                    class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#ff1e38] to-[#d90f2b] text-white font-semibold text-sm hover:brightness-110 active:scale-[0.99] transition-all cursor-pointer"
+                >
+                    Unlock Admin Panel
+                </button>
+            </form>
+
+            <!-- Dashboard View -->
+            <div id="adminDashboardView" class="hidden space-y-6">
+                <form id="itemForm" onsubmit="handleItemSubmit(event)" class="space-y-3.5 border-b border-white/10 pb-5">
+                    <div class="flex items-center justify-between">
+                        <h4 id="formHeading" class="text-xs font-semibold uppercase tracking-wider text-[#00f0ff]">
+                            Add New App / File
+                        </h4>
+                        <button
+                            type="button"
+                            id="cancelEditBtn"
+                            onclick="resetForm()"
+                            class="hidden text-xs text-slate-400 hover:text-white cursor-pointer"
+                        >
+                            Cancel Edit
+                        </button>
+                    </div>
+
+                    <input type="hidden" id="editItemId">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="itemType" class="block text-xs text-slate-400 mb-1">Category *</label>
+                            <select
+                                id="itemType"
+                                class="w-full px-3 py-2.5 rounded-lg bg-[#0c0e16] border border-white/15 text-white text-sm focus:outline-none focus:border-[#00f0ff]"
+                            >
+                                <option value="App">App (Custom App)</option>
+                                <option value="File">File (Config / Script)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="itemBrand" class="block text-xs text-slate-400 mb-1">Phone Brand (පෝන් වර්ගය) *</label>
+                            <select
+                                id="itemBrand"
+                                class="w-full px-3 py-2.5 rounded-lg bg-[#0c0e16] border border-white/15 text-white text-sm focus:outline-none focus:border-[#00f0ff]"
+                            ></select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="itemTitle" class="block text-xs text-slate-400 mb-1">Title *</label>
+                            <input
+                                type="text"
+                                id="itemTitle"
+                                required
+                                placeholder="e.g. KD 2M Pro Booster"
+                                class="w-full px-3 py-2.5 rounded-lg bg-[#0c0e16] border border-white/15 text-white text-sm focus:outline-none focus:border-[#00f0ff]"
+                            >
+                        </div>
+                        <div>
+                            <label for="itemVersion" class="block text-xs text-slate-400 mb-1">Version (Optional)</label>
+                            <input
+                                type="text"
+                                id="itemVersion"
+                                placeholder="e.g. v2.4"
+                                class="w-full px-3 py-2.5 rounded-lg bg-[#0c0e16] border border-white/15 text-white text-sm focus:outline-none focus:border-[#00f0ff]"
+                            >
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="itemFile" class="block text-xs text-slate-400 mb-1">
+                            Direct File Upload (APK / ZIP / Config - ලින්ක් නැතිව upload කරන්න)
+                        </label>
+                        <input
+                            type="file"
+                            id="itemFile"
+                            onchange="handleFileSelection(event)"
+                            accept=".apk,.zip,.rar,.7z,.cfg,.txt,.json,.obb,.sh,*/*"
+                            class="w-full px-3 py-2 rounded-lg bg-[#0c0e16] border border-white/15 text-slate-300 text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-[#00f0ff]/15 file:text-[#00f0ff] hover:file:bg-[#00f0ff]/25 focus:outline-none focus:border-[#00f0ff] cursor-pointer"
+                        >
+                        <p id="selectedFileInfo" class="hidden text-[11px] text-[#00ff66] mt-1.5"></p>
+                    </div>
+
+                    <div>
+                        <label for="itemUrl" class="block text-xs text-slate-400 mb-1">
+                            Optional External Link (leave empty if uploading a file)
+                        </label>
+                        <input
+                            type="url"
+                            id="itemUrl"
+                            placeholder="https://... (optional)"
+                            class="w-full px-3 py-2.5 rounded-lg bg-[#0c0e16] border border-white/15 text-white text-sm focus:outline-none focus:border-[#00ff66]"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="itemDesc" class="block text-xs text-slate-400 mb-1">Short Description *</label>
+                        <textarea
+                            id="itemDesc"
+                            rows="2"
+                            required
+                            placeholder="Brief description of what this app or config file does..."
+                            class="w-full px-3 py-2.5 rounded-lg bg-[#0c0e16] border border-white/15 text-white text-sm focus:outline-none focus:border-[#ff1e38]"
+                        ></textarea>
+                    </div>
+
+                    <div class="p-3 rounded-lg bg-[#00f0ff]/10 border border-[#00f0ff]/30 text-[11px] text-slate-300 leading-relaxed">
+                        <strong class="text-[#00f0ff]"><i class="fa-solid fa-cloud-arrow-up mr-1"></i>GitHub Auto Sync Active:</strong>
+                        ඔයා Add/Edit/Delete කරන Items <strong>GitHub Repo (`data/items.json`)</strong> එකට ඉබේම auto save වෙනවා—එතකොට අනිත් හැමෝටමත් පේනවා! (ෆයිල් එකක් upload කළොත් ඒකත් repo එකේ <code>uploads/</code> වලට upload වෙලා public download link එක හැදෙනවා).
+                    </div>
+
+                    <button
+                        type="submit"
+                        id="submitItemBtn"
+                        class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#00f0ff] to-[#0099ff] text-[#050507] font-bold text-sm hover:brightness-110 active:scale-[0.99] transition-all cursor-pointer"
+                    >
+                        Publish Item
+                    </button>
+                </form>
+
+                <!-- GitHub Repo Sync Settings (Hidden - Token Pre-configured) -->
+                <div class="hidden p-3.5 rounded-xl bg-[#050507]/85 border border-white/10 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <h4 class="text-xs font-semibold uppercase tracking-wider text-[#00ff66]">
+                            <i class="fa-brands fa-github mr-1"></i>GitHub Public Sync Settings
+                        </h4>
+                        <span id="ghSyncStatus" class="text-[11px] text-slate-400">Not connected</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <input
+                            type="text"
+                            id="ghOwnerRepo"
+                            value="kingdulahacker/kingdula2m"
+                            placeholder="owner/repo"
+                            class="w-full px-3 py-2 rounded-lg bg-[#0c0e16] border border-white/15 text-white text-xs focus:outline-none focus:border-[#00ff66]"
+                        >
+                        <input
+                            type="text"
+                            id="ghBranch"
+                            value="main"
+                            placeholder="branch (e.g. main)"
+                            class="w-full px-3 py-2 rounded-lg bg-[#0c0e16] border border-white/15 text-white text-xs focus:outline-none focus:border-[#00ff66]"
+                        >
+                    </div>
+                    <div>
+                        <input
+                            type="password"
+                            id="ghTokenInput"
+                            placeholder="GitHub Token (Contents: Read & Write on repo)"
+                            class="w-full px-3 py-2 rounded-lg bg-[#0c0e16] border border-white/15 text-white text-xs focus:outline-none focus:border-[#00ff66]"
+                        >
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                        <button
+                            type="button"
+                            onclick="saveGitHubConfig()"
+                            class="px-3 py-1.5 rounded-lg bg-[#00ff66]/15 hover:bg-[#00ff66]/25 border border-[#00ff66]/40 text-[#00ff66] text-xs font-semibold cursor-pointer"
+                        >
+                            Save &amp; Sync Now
+                        </button>
+                        <button
+                            type="button"
+                            onclick="downloadItemsJson()"
+                            class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 border border-white/15 text-slate-200 text-xs font-medium cursor-pointer"
+                        >
+                            <i class="fa-solid fa-file-export mr-1"></i>Export items.json
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-3 gap-2">
+                        <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-300">Manage Live Items</h4>
+                        <div class="flex items-center gap-2">
+                            <button
+                                type="button"
+                                id="clearAllBtn"
+                                onclick="handleClearAll()"
+                                class="px-3 py-1.5 rounded-lg bg-[#ff1e38]/15 hover:bg-[#ff1e38]/30 border border-[#ff1e38]/40 text-xs text-[#ff1e38] font-semibold transition-colors cursor-pointer"
+                            >
+                                Clear All
+                            </button>
+                            <button
+                                type="button"
+                                id="logoutBtn"
+                                onclick="handleLogout()"
+                                class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-300 transition-colors cursor-pointer"
+                            >
+                                Logout
+                            </button>
+                        </div>
+                    </div>
+                    <div id="adminItemsList" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION (pointer-events: none so it never blocks touches) -->
+    <div
+        id="toast"
+        role="status"
+        aria-live="polite"
+        class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-[#0c0e16]/95 border border-[#00ff66]/60 text-white text-xs font-medium shadow-2xl flex items-center gap-2 pointer-events-none select-none"
+    >
+        <i id="toastIcon" class="fa-solid fa-circle-check text-[#00ff66]"></i>
+        <span id="toastMsg">Saved!</span>
+    </div>
+
+    <!-- ===================================== -->
+    <!-- JAVASCRIPT LOGIC                      -->
+    <!-- ===================================== -->
+    <script>
+        /**
+         * =========================================================================
+         *  ADMIN PASSWORD (ඇඩ්මින් පාස්වඩ් එක)
+         * =========================================================================
+         */
+        const ADMIN_PASSWORD = "Thikshana7766....";
+
+        const STORAGE_KEY = "king_dula_2m_items";
+        const DB_NAME = "KING_DULA_2M_DB";
+        const DB_STORE = "files";
+
+        const PHONE_BRANDS = [
+            "All Brands",
+            "ALL DEVICES",
+            "Samsung",
+            "Xiaomi / Redmi / Poco",
+            "Vivo",
+            "Oppo",
+            "Realme",
+            "Infinix",
+            "Tecno",
+            "Huawei / Honor",
+            "OnePlus",
+            "iPhone (iOS)",
+            "Universal"
+        ];
+
+        const DEFAULT_ITEMS = [
+            {
+                id: "kd-default-app-1",
+                type: "App",
+                brand: "Universal",
+                phoneBrand: "Universal",
+                title: "KD 2M Game Booster",
+                version: "v2.4",
+                size: "14.2 MB",
+                desc: "Clears background RAM before Free Fire matches for smoother frame pacing.",
+                url: "https://www.youtube.com/@king_dula_2m",
+                hasFileBlob: false,
+                fileName: "",
+                fileMime: ""
+            },
+            {
+                id: "kd-default-file-1",
+                type: "File",
+                brand: "Xiaomi / Redmi / Poco",
+                phoneBrand: "Xiaomi / Redmi / Poco",
+                title: "MIUI / HyperOS Smooth FPS Config",
+                version: "v1.8",
+                size: "120 KB",
+                desc: "Balanced touch & rendering config tuned for Redmi and Poco devices.",
+                url: "https://www.tiktok.com/@kingdula2m",
+                hasFileBlob: false,
+                fileName: "",
+                fileMime: ""
+            },
+            {
+                id: "kd-default-file-2",
+                type: "File",
+                brand: "Samsung",
+                phoneBrand: "Samsung",
+                title: "One UI Touch & Sensitivity Pack",
+                version: "v1.5",
+                size: "85 KB",
+                desc: "Clean optimization preset for Galaxy A and M series Free Fire players.",
+                url: "https://wa.me/94787535242?text=Hi%20King%20Dula%202M%20%F0%9F%94%A5",
+                hasFileBlob: false,
+                fileName: "",
+                fileMime: ""
+            }
+        ];
+
+        let items = [];
+        let activeTab = "ALL"; // ALL | App | File
+        let activeBrand = "All Brands";
+        let isAdminLoggedIn = false;
+        let clearAllArmed = false;
+        let clearAllTimer = null;
+
+        const GH_CFG_KEY = "king_dula_2m_gh_cfg";
+        const GH_DATA_PATH = "data/items.json";
+
+        function getGitHubConfig() {
+            let saved = {};
+            try {
+                saved = JSON.parse(localStorage.getItem(GH_CFG_KEY) || "{}");
+            } catch (e) {}
+            const sessionToken = (() => {
+                try { return sessionStorage.getItem("kd_gh_token") || ""; } catch (e) { return ""; }
+            })();
+            return {
+                repo: (saved.repo || "kingdulahacker/kingdula2m").trim(),
+                branch: (saved.branch || "main").trim() || "main",
+                token: (sessionToken || saved.token || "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").trim()
+            };
+        }
+
+        function updateGhStatusBadge() {
+            const el = document.getElementById("ghSyncStatus");
+            if (!el) return;
+            const cfg = getGitHubConfig();
+            if (cfg.token && cfg.repo) {
+                el.textContent = "Connected (" + cfg.repo + ")";
+                el.className = "text-[11px] text-[#00ff66]";
+            } else {
+                el.textContent = "Local only (No token)";
+                el.className = "text-[11px] text-amber-400";
+            }
+        }
+
+        function loadGitHubInputs() {
+            const cfg = getGitHubConfig();
+            const repoEl = document.getElementById("ghOwnerRepo");
+            const branchEl = document.getElementById("ghBranch");
+            const tokenEl = document.getElementById("ghTokenInput");
+            if (repoEl) repoEl.value = cfg.repo;
+            if (branchEl) branchEl.value = cfg.branch;
+            if (tokenEl && cfg.token) tokenEl.value = cfg.token;
+            updateGhStatusBadge();
+        }
+
+        function utf8ToBase64(str) {
+            const bytes = new TextEncoder().encode(str);
+            let bin = "";
+            for (let i = 0; i < bytes.length; i++) {
+                bin += String.fromCharCode(bytes[i]);
+            }
+            return btoa(bin);
+        }
+
+        function arrayBufferToBase64(buffer) {
+            const bytes = new Uint8Array(buffer);
+            let bin = "";
+            const chunkSize = 0x8000;
+            for (let i = 0; i < bytes.length; i += chunkSize) {
+                const sub = bytes.subarray(i, i + chunkSize);
+                bin += String.fromCharCode.apply(null, sub);
+            }
+            return btoa(bin);
+        }
+
+        async function ghPutFile(repo, branch, token, filePath, base64Content, message) {
+            const apiUrl = `https://api.github.com/repos/${repo}/contents/${filePath}`;
+            const headers = {
+                "Authorization": `Bearer ${token}`,
+                "Accept": "application/vnd.github+json",
+                "Content-Type": "application/json"
+            };
+
+            let sha = undefined;
+            const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
+            if (getRes.ok) {
+                const getJson = await getRes.json();
+                if (getJson && getJson.sha) {
+                    sha = getJson.sha;
+                }
+            }
+
+            const payload = {
+                message,
+                content: base64Content,
+                branch
+            };
+            if (sha) payload.sha = sha;
+
+            const putRes = await fetch(apiUrl, {
+                method: "PUT",
+                headers,
+                body: JSON.stringify(payload)
+            });
+
+            if (!putRes.ok) {
+                const errText = await putRes.text();
+                throw new Error(`GitHub API error (${putRes.status}): ${errText}`);
+            }
+            return await putRes.json();
+        }
+
+        async function syncItemsToGitHub(silent = false) {
+            const cfg = getGitHubConfig();
+            if (!cfg.token || !cfg.repo) {
+                if (!silent) {
+                    showToast("Saved locally. Add GitHub Token for all visitors to see.", true);
+                }
+                return false;
+            }
+            // Strip local-only blob flags if there is no public url, keep clean public items
+            const publicItems = items.map((it) => {
+                const { hasFileBlob, ...rest } = it;
+                return rest;
+            });
+            const jsonText = JSON.stringify(publicItems, null, 2);
+            await ghPutFile(
+                cfg.repo,
+                cfg.branch,
+                cfg.token,
+                GH_DATA_PATH,
+                utf8ToBase64(jsonText),
+                "Update public items via KING DULA 2M Admin"
+            );
+            if (!silent) {
+                showToast("Synced to GitHub! Everyone can see it now.");
+            }
+            return true;
+        }
+
+        async function saveGitHubConfig() {
+            const repoEl = document.getElementById("ghOwnerRepo");
+            const branchEl = document.getElementById("ghBranch");
+            const tokenEl = document.getElementById("ghTokenInput");
+
+            const repo = (repoEl ? repoEl.value : "kingdulahacker/kingdula2m").trim();
+            const branch = (branchEl ? branchEl.value : "main").trim() || "main";
+            const token = (tokenEl ? tokenEl.value : "").trim();
+
+            try {
+                localStorage.setItem(GH_CFG_KEY, JSON.stringify({ repo, branch, token }));
+                sessionStorage.setItem("kd_gh_token", token);
+            } catch (e) {}
+
+            updateGhStatusBadge();
+            try {
+                await syncItemsToGitHub(false);
+            } catch (err) {
+                console.error("GitHub sync failed:", err);
+                showToast("Sync failed: check Token & Repo permissions.", true);
+            }
+        }
+
+        function downloadItemsJson() {
+            const blob = new Blob([JSON.stringify(items, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "items.json";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 2000);
+            showToast("Downloaded items.json (upload to repo as data/items.json)");
+        }
+
+        /**
+         * IndexedDB Helpers for storing uploaded APK/ZIP/config files locally.
+         */
+        function openFileDB() {
+            return new Promise((resolve, reject) => {
+                if (!("indexedDB" in window)) {
+                    reject(new Error("IndexedDB not supported"));
+                    return;
+                }
+                const req = indexedDB.open(DB_NAME, 1);
+                req.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(DB_STORE)) {
+                        db.createObjectStore(DB_STORE);
+                    }
+                };
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function saveFileBlob(id, blob) {
+            const db = await openFileDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(DB_STORE, "readwrite");
+                tx.objectStore(DB_STORE).put(blob, id);
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        async function getFileBlob(id) {
+            const db = await openFileDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(DB_STORE, "readonly");
+                const req = tx.objectStore(DB_STORE).get(id);
+                req.onsuccess = () => resolve(req.result || null);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function deleteFileBlob(id) {
+            const db = await openFileDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(DB_STORE, "readwrite");
+                tx.objectStore(DB_STORE).delete(id);
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        async function clearAllFileBlobs() {
+            const db = await openFileDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(DB_STORE, "readwrite");
+                tx.objectStore(DB_STORE).clear();
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        function formatFileSize(bytes) {
+            if (!bytes || bytes <= 0) return "";
+            if (bytes < 1024) return bytes + " B";
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+            return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+        }
+
+        async function loadItems() {
+            // 1. Try loading shared public items from GitHub raw URL (instant updates) or local ./data/items.json
+            const ghCfg = getGitHubConfig();
+            const remoteUrls = [];
+            if (ghCfg.repo) {
+                remoteUrls.push(`https://raw.githubusercontent.com/${ghCfg.repo}/${ghCfg.branch}/${GH_DATA_PATH}?t=${Date.now()}`);
+            }
+            remoteUrls.push(`./${GH_DATA_PATH}?t=${Date.now()}`);
+
+            for (const url of remoteUrls) {
+                try {
+                    const res = await fetch(url, { cache: "no-store" });
+                    if (res.ok) {
+                        const remoteData = await res.json();
+                        if (Array.isArray(remoteData)) {
+                            items = remoteData;
+                            saveItems();
+                            renderContent();
+                            if (isAdminLoggedIn) renderAdminList();
+                            return;
+                        }
+                    }
+                } catch (e) {
+                    // Try next URL
+                }
+            }
+
+            // 2. Fallback to localStorage or default items
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw !== null) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        items = parsed;
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.warn("localStorage unavailable, using in-memory items:", e);
+            }
+            items = [...DEFAULT_ITEMS];
+            saveItems();
+        }
+
+        function saveItems() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+            } catch (e) {
+                console.warn("localStorage save error:", e);
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        let toastTimer;
+        function showToast(msg, isError = false) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toastMsg").textContent = msg;
+            document.getElementById("toastIcon").className = isError
+                ? "fa-solid fa-circle-exclamation text-[#ff1e38]"
+                : "fa-solid fa-circle-check text-[#00ff66]";
+            toast.style.borderColor = isError ? "rgba(255,30,56,0.65)" : "rgba(0,255,102,0.65)";
+            toast.classList.remove("hidden");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add("hidden"), 2800);
+        }
+
+        // Subtle Matrix Canvas (pointer-events: none)
+        function initMatrixCanvas() {
+            const canvas = document.getElementById("matrixCanvas");
+            if (!canvas || !canvas.getContext) return;
+            const ctx = canvas.getContext("2d");
+            const chars = "01KD2MFF";
+            const fontSize = 14;
+            let columns = 1;
+            let drops = [];
+
+            function resize() {
+                canvas.width = Math.max(1, window.innerWidth);
+                canvas.height = Math.max(1, window.innerHeight);
+                columns = Math.max(1, Math.floor(canvas.width / fontSize));
+                drops = Array(columns).fill(1);
+            }
+            resize();
+            window.addEventListener("resize", resize);
+
+            setInterval(() => {
+                ctx.fillStyle = "rgba(5, 5, 7, 0.08)";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.font = fontSize + "px monospace";
+
+                for (let i = 0; i < drops.length; i++) {
+                    const ch = chars[Math.floor(Math.random() * chars.length)];
+                    ctx.fillStyle = Math.random() > 0.94 ? "#ff1e38" : "#00f0ff";
+                    ctx.fillText(ch, i * fontSize, drops[i] * fontSize);
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.978) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }, 65);
+        }
+
+        // Populate Brand Filter Chips & Admin Dropdown
+        function initBrands() {
+            const container = document.getElementById("brandFilters");
+            const select = document.getElementById("itemBrand");
+            container.innerHTML = "";
+            select.innerHTML = "";
+
+            PHONE_BRANDS.forEach((brand) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.dataset.brand = brand;
+                btn.textContent = brand;
+                btn.className = getBrandChipClass(brand === activeBrand);
+                btn.addEventListener("click", () => {
+                    activeBrand = brand;
+                    container.querySelectorAll("button").forEach((b) => {
+                        b.className = getBrandChipClass(b.dataset.brand === activeBrand);
+                    });
+                    renderContent();
+                });
+                container.appendChild(btn);
+
+                if (brand !== "All Brands") {
+                    const opt = document.createElement("option");
+                    opt.value = brand;
+                    opt.textContent = brand;
+                    select.appendChild(opt);
+                }
+            });
+            select.value = "Universal";
+        }
+
+        function getBrandChipClass(active) {
+            return active
+                ? "shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold bg-[#00f0ff] text-[#050507] shadow-[0_0_12px_rgba(0,240,255,0.4)] transition-all cursor-pointer"
+                : "shrink-0 px-3.5 py-2 rounded-full text-xs font-medium bg-white/5 text-slate-300 border border-white/10 hover:border-white/30 hover:text-white transition-all cursor-pointer";
+        }
+
+        // Switch Tabs: ALL | App | File
+        function setTab(tab) {
+            activeTab = tab;
+            document.querySelectorAll(".filter-tab-btn").forEach((btn) => {
+                const isActive = btn.dataset.tab === tab;
+                if (isActive) {
+                    const colorClass = tab === "App"
+                        ? "bg-[#00f0ff] text-[#050507] shadow-[0_0_14px_rgba(0,240,255,0.4)]"
+                        : "bg-[#ff1e38] text-white shadow-[0_0_14px_rgba(255,30,56,0.4)]";
+                    btn.className = `filter-tab-btn px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${colorClass}`;
+                } else {
+                    btn.className = "filter-tab-btn px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all cursor-pointer";
+                }
+            });
+
+            document.getElementById("appsSection").classList.toggle("hidden", tab === "File");
+            document.getElementById("filesSection").classList.toggle("hidden", tab === "App");
+            renderContent();
+        }
+
+        // Create Clean Download Card
+        function createCard(item) {
+            const isApp = item.type === "App";
+            const card = document.createElement("article");
+            card.className = `glass-card p-5 flex flex-col h-full ${isApp ? "glass-card-app" : ""}`;
+
+            const typeBadge = isApp
+                ? "bg-[#00f0ff]/12 text-[#00f0ff] border-[#00f0ff]/35"
+                : "bg-[#ff1e38]/12 text-[#ff1e38] border-[#ff1e38]/35";
+
+            const btnClass = isApp
+                ? "bg-[#00f0ff]/15 hover:bg-[#00f0ff] text-[#00f0ff] hover:text-[#050507] border border-[#00f0ff]/45"
+                : "bg-[#ff1e38]/15 hover:bg-[#ff1e38] text-[#ff1e38] hover:text-white border border-[#ff1e38]/45";
+
+            const metaLine = [item.version, item.size].filter(Boolean).join(" • ");
+            const brandLabel = item.brand || item.phoneBrand || "Universal";
+            const descText = item.desc || item.description || "";
+
+            const downloadBtnHtml = item.hasFileBlob
+                ? `<button
+                        type="button"
+                        data-dl-id="${escapeHtml(item.id)}"
+                        class="mt-auto w-full py-2.5 px-4 rounded-xl text-center text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer ${btnClass}"
+                    >
+                        <i class="fa-solid fa-download"></i>
+                        <span>Download File</span>
+                    </button>`
+                : `<a
+                        href="${escapeHtml(item.url || "#")}"
+                        ${item.fileName ? `download="${escapeHtml(item.fileName)}"` : "download"}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="mt-auto w-full py-2.5 px-4 rounded-xl text-center text-sm font-semibold transition-all flex items-center justify-center gap-2 ${btnClass}"
+                    >
+                        <i class="fa-solid fa-download"></i>
+                        <span>Download</span>
+                    </a>`;
+
+            card.innerHTML = `
+                <div class="flex items-center justify-between gap-2 mb-3.5">
+                    <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold uppercase tracking-wider border ${typeBadge}">
+                        <i class="fa-solid ${isApp ? "fa-cube" : "fa-file-code"} mr-1"></i>${escapeHtml(item.type)}
+                    </span>
+                    <span class="px-2.5 py-1 rounded-md text-[11px] font-medium bg-white/5 border border-white/10 text-slate-300 truncate max-w-[60%]">
+                        <i class="fa-solid fa-mobile-screen mr-1 text-slate-400"></i>${escapeHtml(brandLabel)}
+                    </span>
+                </div>
+
+                <h3 class="font-gaming font-bold text-xl text-white leading-snug">${escapeHtml(item.title)}</h3>
+                ${metaLine ? `<div class="text-xs font-medium text-slate-400 mt-1 mb-2.5">${escapeHtml(metaLine)}</div>` : `<div class="mb-2.5"></div>`}
+                <p class="text-sm text-slate-300/90 leading-relaxed mb-5 flex-grow">${escapeHtml(descText)}</p>
+
+                ${downloadBtnHtml}
+            `;
+
+            const dlBtn = card.querySelector("[data-dl-id]");
+            if (dlBtn) {
+                dlBtn.addEventListener("click", async () => {
+                    try {
+                        const blob = await getFileBlob(item.id);
+                        if (!blob) {
+                            showToast("Uploaded file not found on this device.", true);
+                            return;
+                        }
+                        const blobUrl = URL.createObjectURL(blob);
+                        const a = document.createElement("a");
+                        a.href = blobUrl;
+                        a.download = item.fileName || item.title || "download";
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        setTimeout(() => URL.revokeObjectURL(blobUrl), 2500);
+                        showToast("Downloading " + (item.fileName || item.title) + "...");
+                    } catch (err) {
+                        console.error("Download error:", err);
+                        showToast("Failed to download file.", true);
+                    }
+                });
+            }
+
+            return card;
+        }
+
+        function renderContent() {
+            const searchEl = document.getElementById("searchInput");
+            const q = (searchEl ? searchEl.value : "").trim().toLowerCase();
+
+            const matches = (item) => {
+                const brand = item.brand || item.phoneBrand || "Universal";
+                const desc = item.desc || item.description || "";
+                const brandOk = activeBrand === "All Brands" || activeBrand === "ALL DEVICES" || brand === activeBrand || brand === "ALL DEVICES";
+                const queryOk =
+                    !q ||
+                    (item.title || "").toLowerCase().includes(q) ||
+                    desc.toLowerCase().includes(q) ||
+                    brand.toLowerCase().includes(q) ||
+                    (item.version || "").toLowerCase().includes(q);
+                return brandOk && queryOk;
+            };
+
+            const apps = items.filter((i) => i.type === "App" && matches(i));
+            const files = items.filter((i) => i.type === "File" && matches(i));
+
+            document.getElementById("appsCountBadge").textContent = apps.length;
+            document.getElementById("filesCountBadge").textContent = files.length;
+
+            const appsGrid = document.getElementById("appsGrid");
+            const filesGrid = document.getElementById("filesGrid");
+            appsGrid.innerHTML = "";
+            filesGrid.innerHTML = "";
+
+            document.getElementById("appsEmpty").classList.toggle("hidden", apps.length > 0);
+            document.getElementById("filesEmpty").classList.toggle("hidden", files.length > 0);
+
+            apps.forEach((item) => appsGrid.appendChild(createCard(item)));
+            files.forEach((item) => filesGrid.appendChild(createCard(item)));
+        }
+
+        function renderAdminList() {
+            const list = document.getElementById("adminItemsList");
+            list.innerHTML = "";
+            if (items.length === 0) {
+                list.innerHTML = `<p class="text-xs text-slate-500 text-center py-4">No items added yet.</p>`;
+                return;
+            }
+
+            items.forEach((item) => {
+                const brandLabel = item.brand || item.phoneBrand || "Universal";
+                const row = document.createElement("div");
+                row.className = "flex items-center justify-between gap-3 p-3 rounded-xl bg-[#050507]/80 border border-white/10";
+                row.innerHTML = `
+                    <div class="min-w-0">
+                        <div class="text-sm font-medium text-white truncate">${escapeHtml(item.title)}</div>
+                        <div class="text-xs text-slate-400 truncate">
+                            <span class="${item.type === "App" ? "text-[#00f0ff]" : "text-[#ff1e38]"} font-medium">${escapeHtml(item.type)}</span>
+                            <span class="mx-1">•</span>${escapeHtml(brandLabel)}
+                            ${item.fileName ? `<span class="mx-1">•</span><span class="text-[#00ff66]">${escapeHtml(item.fileName)}</span>` : ""}
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" data-edit="${escapeHtml(item.id)}" class="px-2.5 py-2 rounded-lg bg-[#00f0ff]/12 hover:bg-[#00f0ff]/25 text-[#00f0ff] text-xs cursor-pointer" title="Edit">
+                            <i class="fa-solid fa-pen"></i>
+                        </button>
+                        <button type="button" data-del="${escapeHtml(item.id)}" class="px-2.5 py-2 rounded-lg bg-[#ff1e38]/12 hover:bg-[#ff1e38]/25 text-[#ff1e38] text-xs cursor-pointer" title="Delete">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                list.appendChild(row);
+            });
+
+            list.querySelectorAll("[data-edit]").forEach((btn) => {
+                btn.addEventListener("click", () => startEdit(btn.dataset.edit));
+            });
+
+            list.querySelectorAll("[data-del]").forEach((btn) => {
+                btn.addEventListener("click", async () => {
+                    const id = btn.dataset.del;
+                    const target = items.find((i) => i.id === id);
+                    items = items.filter((i) => i.id !== id);
+                    saveItems();
+                    if (target && target.hasFileBlob) {
+                        try {
+                            await deleteFileBlob(id);
+                        } catch (err) {
+                            console.warn("Blob delete error:", err);
+                        }
+                    }
+                    renderContent();
+                    renderAdminList();
+                    try {
+                        await syncItemsToGitHub(true);
+                        showToast("Deleted & synced to GitHub.");
+                    } catch (err) {
+                        showToast("Deleted locally (GitHub sync failed).", true);
+                    }
+                });
+            });
+        }
+
+        function startEdit(id) {
+            const item = items.find((i) => i.id === id);
+            if (!item) return;
+
+            document.getElementById("editItemId").value = item.id;
+            document.getElementById("itemType").value = item.type;
+            document.getElementById("itemBrand").value = item.brand || item.phoneBrand || "Universal";
+            document.getElementById("itemTitle").value = item.title;
+            document.getElementById("itemVersion").value = item.version || "";
+            document.getElementById("itemUrl").value = item.url || "";
+            document.getElementById("itemDesc").value = item.desc || item.description || "";
+
+            const fileInfo = document.getElementById("selectedFileInfo");
+            if (item.hasFileBlob && item.fileName) {
+                fileInfo.textContent = `Current uploaded file: ${item.fileName}${item.size ? " (" + item.size + ")" : ""}`;
+                fileInfo.classList.remove("hidden");
+            } else {
+                fileInfo.textContent = "";
+                fileInfo.classList.add("hidden");
+            }
+
+            document.getElementById("formHeading").textContent = "Edit Item";
+            document.getElementById("submitItemBtn").textContent = "Save Changes";
+            document.getElementById("cancelEditBtn").classList.remove("hidden");
+        }
+
+        function resetForm() {
+            document.getElementById("itemForm").reset();
+            document.getElementById("editItemId").value = "";
+            document.getElementById("itemBrand").value = "Universal";
+            document.getElementById("formHeading").textContent = "Add New App / File";
+            document.getElementById("submitItemBtn").textContent = "Publish Item";
+            document.getElementById("cancelEditBtn").classList.add("hidden");
+            const fileInfo = document.getElementById("selectedFileInfo");
+            fileInfo.textContent = "";
+            fileInfo.classList.add("hidden");
+        }
+
+        function resetClearAllButton() {
+            clearAllArmed = false;
+            clearTimeout(clearAllTimer);
+            const btn = document.getElementById("clearAllBtn");
+            if (btn) {
+                btn.textContent = "Clear All";
+            }
+        }
+
+        function updateAdminUI() {
+            document.getElementById("loginForm").classList.toggle("hidden", isAdminLoggedIn);
+            document.getElementById("adminDashboardView").classList.toggle("hidden", !isAdminLoggedIn);
+            document.getElementById("adminSub").textContent = isAdminLoggedIn
+                ? "Public items sync via GitHub data/items.json"
+                : "Enter password to manage Apps & Files";
+            resetClearAllButton();
+            if (isAdminLoggedIn) {
+                loadGitHubInputs();
+                renderAdminList();
+            }
+        }
+
+        function openAdminModal() {
+            const modal = document.getElementById("adminModal");
+            modal.classList.remove("hidden");
+            document.getElementById("loginErr").classList.add("hidden");
+            updateAdminUI();
+        }
+
+        function closeAdminModal() {
+            document.getElementById("adminModal").classList.add("hidden");
+            resetClearAllButton();
+        }
+
+        function handleModalBackdropClick(e) {
+            if (e.target && e.target.id === "adminModal") {
+                closeAdminModal();
+            }
+        }
+
+        function togglePasswordVisibility() {
+            const inp = document.getElementById("adminPwdInput");
+            const icon = document.querySelector("#togglePwdBtn i");
+            const isPwd = inp.type === "password";
+            inp.type = isPwd ? "text" : "password";
+            icon.className = isPwd ? "fa-regular fa-eye-slash" : "fa-regular fa-eye";
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const pwdInput = document.getElementById("adminPwdInput");
+            if (pwdInput.value === ADMIN_PASSWORD) {
+                isAdminLoggedIn = true;
+                pwdInput.value = "";
+                document.getElementById("loginErr").classList.add("hidden");
+                updateAdminUI();
+                showToast("Admin Panel unlocked!");
+            } else {
+                document.getElementById("loginErr").classList.remove("hidden");
+            }
+        }
+
+        function handleLogout() {
+            isAdminLoggedIn = false;
+            resetForm();
+            updateAdminUI();
+            showToast("Logged out.");
+        }
+
+        async function handleClearAll() {
+            const btn = document.getElementById("clearAllBtn");
+            if (!clearAllArmed) {
+                clearAllArmed = true;
+                btn.textContent = "Tap Again to Clear";
+                showToast("Tap Clear All again within 4s to remove all items.");
+                clearTimeout(clearAllTimer);
+                clearAllTimer = setTimeout(() => {
+                    resetClearAllButton();
+                }, 4000);
+                return;
+            }
+
+            resetClearAllButton();
+            items = [];
+            saveItems();
+            try {
+                await clearAllFileBlobs();
+            } catch (err) {
+                console.warn("Clear DB error:", err);
+            }
+            renderContent();
+            renderAdminList();
+            try {
+                await syncItemsToGitHub(true);
+                showToast("Cleared & synced to GitHub.");
+            } catch (err) {
+                showToast("Cleared locally (GitHub sync failed).", true);
+            }
+        }
+
+        function handleFileSelection(e) {
+            const file = e.target.files && e.target.files[0] ? e.target.files[0] : null;
+            const info = document.getElementById("selectedFileInfo");
+            if (file) {
+                const sizeStr = formatFileSize(file.size);
+                info.textContent = `Selected: ${file.name}${sizeStr ? " (" + sizeStr + ")" : ""}`;
+                info.classList.remove("hidden");
+            } else {
+                info.textContent = "";
+                info.classList.add("hidden");
+            }
+        }
+
+        async function handleItemSubmit(e) {
+            e.preventDefault();
+            const editId = document.getElementById("editItemId").value;
+            const existing = editId ? items.find((i) => i.id === editId) : null;
+            const id = editId || "kd-" + Date.now();
+            const fileInput = document.getElementById("itemFile");
+            const file = fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
+            let externalUrl = document.getElementById("itemUrl").value.trim();
+
+            if (!file && !externalUrl && !(existing && (existing.hasFileBlob || existing.url))) {
+                showToast("Please upload a file OR enter a download link.", true);
+                return;
+            }
+
+            let hasFileBlob = existing ? Boolean(existing.hasFileBlob) : false;
+            let fileName = existing ? (existing.fileName || "") : "";
+            let fileMime = existing ? (existing.fileMime || "") : "";
+            let fileSize = existing ? (existing.size || "") : "";
+
+            const ghCfg = getGitHubConfig();
+
+            if (file) {
+                fileName = file.name;
+                fileMime = file.type || "application/octet-stream";
+                fileSize = formatFileSize(file.size);
+
+                // If GitHub Token is configured, upload file into repo `uploads/<id>-<safeName>` so other visitors can download it!
+                if (ghCfg.token && ghCfg.repo) {
+                    try {
+                        showToast("Uploading file to GitHub...");
+                        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+                        const uploadPath = `uploads/${id}-${safeName}`;
+                        const buf = await file.arrayBuffer();
+                        await ghPutFile(
+                            ghCfg.repo,
+                            ghCfg.branch,
+                            ghCfg.token,
+                            uploadPath,
+                            arrayBufferToBase64(buf),
+                            `Upload ${file.name} via KING DULA 2M Admin`
+                        );
+                        const [owner, repoName] = ghCfg.repo.split("/");
+                        if (owner && repoName) {
+                            externalUrl = `https://raw.githubusercontent.com/${owner}/${repoName}/${ghCfg.branch}/${uploadPath}`;
+                            hasFileBlob = false;
+                        }
+                    } catch (err) {
+                        console.error("GitHub file upload error:", err);
+                        showToast("GitHub file upload failed; saving locally on this device.", true);
+                        await saveFileBlob(id, file);
+                        hasFileBlob = true;
+                    }
+                } else {
+                    try {
+                        await saveFileBlob(id, file);
+                        hasFileBlob = true;
+                    } catch (err) {
+                        console.error("File upload error:", err);
+                        showToast("Failed to save uploaded file in IndexedDB.", true);
+                        return;
+                    }
+                }
+            }
+
+            const brandVal = document.getElementById("itemBrand").value;
+            const descVal = document.getElementById("itemDesc").value.trim();
+
+            const data = {
+                id,
+                type: document.getElementById("itemType").value,
+                brand: brandVal,
+                phoneBrand: brandVal,
+                title: document.getElementById("itemTitle").value.trim(),
+                version: document.getElementById("itemVersion").value.trim(),
+                size: fileSize,
+                desc: descVal,
+                description: descVal,
+                url: externalUrl,
+                hasFileBlob,
+                fileName,
+                fileMime
+            };
+
+            if (editId) {
+                const idx = items.findIndex((i) => i.id === editId);
+                if (idx !== -1) items[idx] = data;
+            } else {
+                items.unshift(data);
+            }
+
+            saveItems();
+            renderContent();
+            renderAdminList();
+            resetForm();
+
+            try {
+                const synced = await syncItemsToGitHub(false);
+                if (!synced) {
+                    showToast(`${data.type} saved locally (add GitHub Token for all users).`);
+                }
+            } catch (err) {
+                console.error("Sync error:", err);
+                showToast(`${data.type} saved locally (GitHub sync failed).`, true);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            const yearEl = document.getElementById("year");
+            if (yearEl) {
+                yearEl.textContent = new Date().getFullYear();
+            }
+            initMatrixCanvas();
+            initBrands();
+            await loadItems();
+            renderContent();
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") {
+                    closeAdminModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
