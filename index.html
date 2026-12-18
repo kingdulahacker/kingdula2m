@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>KING DULA 2M | Free Fire Optimization • Custom Apps • Config Files</title>
+    <title>KING DULA 2M | Free Fire Optimization KING DULA APP</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -132,11 +132,11 @@
                 <img src="./banner.webp" alt="KING DULA 2M Banner" class="w-full h-full object-cover object-center opacity-50" onerror="this.style.display='none';">
             </div>
             <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center">
-                <h1 class="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-wider text-white">
+                <h1 class="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-wider text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.95)]">
                     KING DULA <span class="text-[#ff1e38]">2M</span>
                 </h1>
-                <p class="font-gaming text-lg sm:text-2xl text-slate-200 mt-4">
-                    Free Fire Optimization • Custom Apps • Config Files
+                <p class="font-gaming text-lg sm:text-2xl text-slate-100 mt-4 drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
+                    Free Fire Optimization <span class="text-[#ff1e38]">KING DULA APP</span>
                 </p>
             </div>
         </section>
@@ -144,9 +144,18 @@
         <section id="downloads" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6 space-y-5">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div role="tablist" class="inline-flex p-1 rounded-xl bg-white/5 border border-white/10 self-start">
-                    <button type="button" data-tab="ALL" onclick="setTab('ALL')" class="filter-tab-btn px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold bg-[#ff1e38] text-white cursor-pointer">ALL</button>
-                    <button type="button" data-tab="App" onclick="setTab('App')" class="filter-tab-btn px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 cursor-pointer">APPS</button>
-                    <button type="button" data-tab="File" onclick="setTab('File')" class="filter-tab-btn px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 cursor-pointer">FILES</button>
+                    <button type="button" data-tab="ALL" onclick="setTab('ALL')"
+                        class="filter-tab-btn px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold bg-[#ff1e38] text-white shadow-[0_0_14px_rgba(255,30,56,0.4)] transition-all cursor-pointer">
+                        ALL
+                    </button>
+                    <button type="button" data-tab="App" onclick="setTab('App')"
+                        class="filter-tab-btn px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all cursor-pointer">
+                        APPS
+                    </button>
+                    <button type="button" data-tab="File" onclick="setTab('File')"
+                        class="filter-tab-btn px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all cursor-pointer">
+                        FILES
+                    </button>
                 </div>
 
                 <input type="search" id="searchInput" oninput="renderContent()" placeholder="Search apps, configs, brand..."
@@ -215,35 +224,7 @@
 
             <!-- Dashboard -->
             <div id="adminDashboardView" class="hidden space-y-5">
-                <!-- Proxy Sync Config (Admin-only, NO hardcoded token) -->
-                <div class="p-3.5 rounded-xl bg-[#050507]/85 border border-white/10 space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <h4 class="text-xs font-semibold uppercase tracking-wider text-[#00ff66]">
-                            <i class="fa-solid fa-shield-halved mr-1"></i>Secure Sync Settings
-                        </h4>
-                        <span id="ghSyncStatus" class="text-[11px] text-amber-400">Not configured</span>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <input type="text" id="ghOwnerRepo" placeholder="owner/repo"
-                            class="w-full px-3 py-2 rounded-lg bg-[#0c0e16] border border-white/15 text-white text-xs">
-                        <input type="text" id="ghBranch" value="main" placeholder="branch"
-                            class="w-full px-3 py-2 rounded-lg bg-[#0c0e16] border border-white/15 text-white text-xs">
-                    </div>
-                    <input type="url" id="ghProxyUrl" placeholder="Cloudflare Worker URL (https://...workers.dev)"
-                        class="w-full px-3 py-2 rounded-lg bg-[#0c0e16] border border-white/15 text-white text-xs">
-                    <div class="flex items-center justify-between gap-2">
-                        <button type="button" onclick="saveSyncConfig()"
-                            class="px-3 py-1.5 rounded-lg bg-[#00ff66]/15 border border-[#00ff66]/40 text-[#00ff66] text-xs font-semibold cursor-pointer">
-                            Save Sync Config
-                        </button>
-                        <button type="button" onclick="downloadItemsJson()"
-                            class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-slate-200 text-xs cursor-pointer">
-                            Export items.json
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Add / Edit Item -->
+                <!-- 1. Add / Edit Item -->
                 <form id="itemForm" onsubmit="handleItemSubmit(event)" class="space-y-3 border-b border-white/10 pb-5">
                     <input type="hidden" id="editItemId">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -270,13 +251,41 @@
                     </button>
                 </form>
 
-                <!-- Manage Items -->
-                <div class="space-y-2">
+                <!-- 2. Manage Items -->
+                <div class="space-y-2 border-b border-white/10 pb-5">
                     <div class="flex items-center justify-between">
                         <h4 class="text-xs font-semibold uppercase text-slate-300">Manage Live Items</h4>
                         <button type="button" onclick="handleLogout()" class="px-3 py-1 rounded-lg bg-white/5 text-xs text-slate-300 cursor-pointer">Logout</button>
                     </div>
                     <div id="adminItemsList" class="space-y-2 max-h-52 overflow-y-auto"></div>
+                </div>
+
+                <!-- 3. Secure Sync Settings (Bottom) -->
+                <div class="p-3.5 rounded-xl bg-[#050507]/85 border border-white/10 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs font-semibold uppercase tracking-wider text-[#00ff66]">
+                            <i class="fa-solid fa-shield-halved mr-1"></i>Secure Sync Settings
+                        </h4>
+                        <span id="ghSyncStatus" class="text-[11px] text-amber-400">Not configured</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <input type="text" id="ghOwnerRepo" placeholder="owner/repo"
+                            class="w-full px-3 py-2 rounded-lg bg-[#0c0e16] border border-white/15 text-white text-xs">
+                        <input type="text" id="ghBranch" value="main" placeholder="branch"
+                            class="w-full px-3 py-2 rounded-lg bg-[#0c0e16] border border-white/15 text-white text-xs">
+                    </div>
+                    <input type="url" id="ghProxyUrl" placeholder="Cloudflare Worker URL (https://...workers.dev)"
+                        class="w-full px-3 py-2 rounded-lg bg-[#0c0e16] border border-white/15 text-white text-xs">
+                    <div class="flex items-center justify-between gap-2">
+                        <button type="button" onclick="saveSyncConfig()"
+                            class="px-3 py-1.5 rounded-lg bg-[#00ff66]/15 border border-[#00ff66]/40 text-[#00ff66] text-xs font-semibold cursor-pointer">
+                            Save Sync Config
+                        </button>
+                        <button type="button" onclick="downloadItemsJson()"
+                            class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-slate-200 text-xs cursor-pointer">
+                            Export items.json
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -287,7 +296,6 @@
     </div>
 
     <script>
-        // NOTE: For real production security, verify login on the Worker too.
         const ADMIN_PASSWORD = "Thikshana7766....";
         const STORAGE_KEY = "king_dula_2m_items";
         const CFG_KEY = "king_dula_2m_sync_cfg";
@@ -440,6 +448,18 @@
 
         function setTab(tab) {
             activeTab = tab;
+            document.querySelectorAll(".filter-tab-btn").forEach((btn) => {
+                const isActive = btn.dataset.tab === tab;
+                if (isActive) {
+                    const activeClass = tab === "App"
+                        ? "bg-[#00f0ff] text-[#050507] shadow-[0_0_14px_rgba(0,240,255,0.4)]"
+                        : "bg-[#ff1e38] text-white shadow-[0_0_14px_rgba(255,30,56,0.4)]";
+                    btn.className = `filter-tab-btn px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${activeClass}`;
+                } else {
+                    btn.className = "filter-tab-btn px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all cursor-pointer";
+                }
+            });
+
             document.getElementById("appsSection").classList.toggle("hidden", tab === "File");
             document.getElementById("filesSection").classList.toggle("hidden", tab === "App");
             renderContent();
@@ -635,7 +655,7 @@
             document.getElementById("year").textContent = new Date().getFullYear();
             initBrands();
             await loadItems();
-            renderContent();
+            setTab("ALL");
         });
     </script>
 </body>
