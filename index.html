@@ -1,322 +1,139 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>KING DULA 2M | Free Fire Optimization KING DULA APP</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        display: ['Orbitron', 'sans-serif'],
-                        gaming: ['Rajdhani', 'sans-serif'],
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        obsidian: '#050507',
-                        crimson: '#ff1e38',
-                        cyanNeon: '#00f0ff',
-                        emeraldNeon: '#00ff66',
-                    }
-                }
-            }
-        };
-    </script>
-
-    <style>
-        *, *::before, *::after { box-sizing: border-box; }
-        html, body {
-            background-color: #050507;
-            color: #e2e8f0;
-            font-family: 'Inter', sans-serif;
-            max-width: 100%;
-            overflow-x: clip;
-            -webkit-tap-highlight-color: rgba(255, 30, 56, 0.25);
-        }
-        button, a, input, select, textarea, [role="button"] { touch-action: manipulation; }
-
-        .ambient-bg-photo {
-            position: fixed; inset: 0; width: 100%; height: 100%;
-            object-fit: cover; object-position: center 35%; opacity: 0.13;
-            pointer-events: none !important; user-select: none; z-index: -40;
-        }
-        .ambient-vignette {
-            position: fixed; inset: 0; pointer-events: none !important; user-select: none; z-index: -30;
-            background:
-                radial-gradient(circle at 50% 20%, rgba(5, 5, 7, 0.35) 0%, #050507 82%),
-                linear-gradient(180deg, rgba(5, 5, 7, 0.55) 0%, rgba(5, 5, 7, 0.86) 55%, #050507 100%);
-        }
-        #matrixCanvas {
-            position: fixed; inset: 0; width: 100%; height: 100%; z-index: -20;
-            opacity: 0.14; pointer-events: none !important; user-select: none;
-        }
-        .glow-orb-crimson {
-            position: fixed; width: 380px; height: 380px;
-            background: radial-gradient(circle, rgba(255, 30, 56, 0.15), transparent 70%);
-            top: -120px; right: -100px; z-index: -10; filter: blur(65px); pointer-events: none !important;
-        }
-        .glow-orb-cyan {
-            position: fixed; width: 360px; height: 360px;
-            background: radial-gradient(circle, rgba(0, 240, 255, 0.11), transparent 70%);
-            bottom: -110px; left: -100px; z-index: -10; filter: blur(65px); pointer-events: none !important;
-        }
-        .glass-card {
-            position: relative; z-index: 1;
-            background: linear-gradient(160deg, rgba(16, 19, 28, 0.78), rgba(8, 10, 15, 0.92));
-            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 1rem;
-            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-        }
-        .glass-card:hover {
-            transform: translateY(-3px); border-color: rgba(255, 30, 56, 0.55);
-            box-shadow: 0 12px 30px rgba(255, 30, 56, 0.15);
-        }
-        .glass-card-app:hover {
-            border-color: rgba(0, 240, 255, 0.55);
-            box-shadow: 0 12px 30px rgba(0, 240, 255, 0.14);
-        }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<meta name="theme-color" content="#050507">
+<title>KING DULA 2M | Free Fire Apps & Files</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#050507;color:#e2e8f0;font-family:Inter,sans-serif;overflow-x:hidden}
+:root{--red:#ff1e38;--cyan:#00f0ff;--green:#00ff66}
+.display{font-family:Orbitron,sans-serif}.gaming{font-family:Rajdhani,sans-serif}
+.matrix{position:fixed;inset:0;z-index:-3;opacity:.12;pointer-events:none}
+.bgfx{position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 80% 0%,#39101a66,transparent 45%),radial-gradient(ellipse at 0% 80%,#00343a55,transparent 42%),linear-gradient(#050507e8,#050507f5)}
+.glass{background:linear-gradient(145deg,#151923df,#090b11f2);border:1px solid #ffffff18;backdrop-filter:blur(14px);border-radius:18px;box-shadow:0 12px 34px #0005}
+.glass:hover{border-color:#ff1e3877;box-shadow:0 12px 32px #ff1e3820}
+.btn{border:1px solid #ffffff25;border-radius:12px;padding:10px 15px;font-weight:700;transition:.2s}
+.btn-red{background:linear-gradient(110deg,#ff1e38,#b90827);color:white}.btn-cyan{background:linear-gradient(110deg,#00f0ff,#008bd8);color:#050507}
+.field{width:100%;background:#070910;border:1px solid #ffffff25;border-radius:10px;padding:12px;color:white;outline:none}
+.field:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #00f0ff20}
+.tab.active{background:var(--red);color:white;box-shadow:0 0 16px #ff1e3855}
+.pill{white-space:nowrap;border:1px solid #ffffff25;background:#ffffff09;border-radius:999px;padding:8px 13px;font-size:12px}
+.pill.active{background:var(--cyan);color:#050507;border-color:var(--cyan);font-weight:800}
+.card{transition:.2s}.card:hover{transform:translateY(-3px)}
+.hidden{display:none!important}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:100;max-width:90vw}
+@media(max-width:640px){.hero{padding-top:62px;padding-bottom:62px}.display-title{font-size:2.15rem}}
+</style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-[#ff1e38]/35 selection:text-white">
+<body class="min-h-screen flex flex-col">
+<canvas id="matrix" class="matrix"></canvas><div class="bgfx"></div>
+<header class="sticky top-0 z-40 border-b border-white/10 bg-[#050507]/90 backdrop-blur-xl">
+ <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+  <a href="#top" class="flex items-center gap-3 min-w-0">
+   <span class="w-10 h-10 rounded-xl grid place-items-center bg-gradient-to-br from-[#ff1e38] to-[#00f0ff]"><i class="fa-solid fa-fire text-black"></i></span>
+   <span class="display font-black tracking-wider text-white text-sm sm:text-base">KING DULA <b class="text-[#ff1e38]">2M</b></span>
+  </a>
+  <nav class="hidden md:flex gap-7 text-sm text-slate-300"><a href="#appsSection" class="hover:text-[#00f0ff]">Apps</a><a href="#filesSection" class="hover:text-[#ff1e38]">Files</a><a href="#socials" class="hover:text-[#00ff66]">Socials</a></nav>
+  <button class="btn bg-white/10 text-white text-sm" onclick="openAdmin()"><i class="fa-solid fa-lock text-[#ff1e38] mr-2"></i>Admin</button>
+ </div>
+</header>
+<main id="top" class="flex-1">
+ <section class="hero relative overflow-hidden border-b border-white/10 text-center px-4 py-24">
+  <div class="absolute inset-0 opacity-30" style="background:linear-gradient(120deg,#101b2c,#310b16,#050507)"></div>
+  <div class="relative max-w-4xl mx-auto">
+   <p class="text-[#00f0ff] text-xs sm:text-sm font-bold tracking-[.35em] mb-4">WELCOME TO OFFICIAL DOWNLOAD CENTER</p>
+   <h1 class="display display-title font-black text-4xl sm:text-6xl lg:text-7xl text-white">KING DULA <span class="text-[#ff1e38]">2M</span></h1>
+   <p class="gaming text-xl sm:text-2xl mt-4 text-slate-200">Free Fire Optimization <span class="text-[#ff1e38]">KING DULA APP</span></p>
+   <div class="flex flex-wrap justify-center gap-3 mt-7"><a class="btn btn-red" href="#appsSection"><i class="fa-solid fa-download mr-2"></i>Explore Apps</a><a class="btn border-[#00f0ff88] text-[#00f0ff]" href="#filesSection">Browse Files</a></div>
+  </div>
+ </section>
+ <section class="max-w-7xl mx-auto px-4 pt-9 w-full">
+  <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+   <div class="flex gap-1 rounded-xl bg-white/5 p-1 self-start">
+    <button class="tab active rounded-lg px-5 py-2 text-xs font-bold" data-tab="ALL" onclick="setTab('ALL')">ALL</button>
+    <button class="tab rounded-lg px-5 py-2 text-xs font-bold text-slate-300" data-tab="App" onclick="setTab('App')">APPS</button>
+    <button class="tab rounded-lg px-5 py-2 text-xs font-bold text-slate-300" data-tab="File" onclick="setTab('File')">FILES</button>
+   </div>
+   <input id="search" class="field md:max-w-sm" type="search" placeholder="Search apps, files, brand..." oninput="render()">
+  </div>
+  <div id="brands" class="flex gap-2 overflow-x-auto py-4"></div>
+ </section>
+ <section id="appsSection" class="max-w-7xl mx-auto px-4 py-7 w-full">
+  <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-5"><h2 class="display font-bold text-lg">CUSTOM <span class="text-[#00f0ff]">APPS</span></h2><span id="appsCount" class="text-[#00f0ff] text-sm">0</span></div>
+  <div id="appsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div><p id="appsEmpty" class="glass p-8 text-center text-slate-400 hidden">No apps found.</p>
+ </section>
+ <section id="filesSection" class="max-w-7xl mx-auto px-4 py-7 w-full">
+  <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-5"><h2 class="display font-bold text-lg">CONFIG <span class="text-[#ff1e38]">FILES</span></h2><span id="filesCount" class="text-[#ff1e38] text-sm">0</span></div>
+  <div id="filesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div><p id="filesEmpty" class="glass p-8 text-center text-slate-400 hidden">No files found.</p>
+ </section>
+</main>
+<footer id="socials" class="border-t border-white/10 bg-black/50 mt-8 py-8">
+ <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+  <p class="text-xs text-slate-500">© <span id="year"></span> KING DULA 2M. All rights reserved.</p>
+  <div class="flex gap-5 text-xl"><a aria-label="YouTube" href="https://www.youtube.com/@king_dula_2m" target="_blank" rel="noopener" class="hover:text-[#ff1e38]"><i class="fa-brands fa-youtube"></i></a><a aria-label="TikTok" href="https://www.tiktok.com/@kingdula2m" target="_blank" rel="noopener" class="hover:text-[#00f0ff]"><i class="fa-brands fa-tiktok"></i></a><a aria-label="WhatsApp" href="https://wa.me/94787535242?text=Hi%20King%20Dula%202M" target="_blank" rel="noopener" class="hover:text-[#00ff66]"><i class="fa-brands fa-whatsapp"></i></a></div>
+ </div>
+</footer>
 
-    <img src="./1000048364.jpg" alt="" aria-hidden="true" class="ambient-bg-photo" onerror="this.style.display='none';">
-    <div class="ambient-vignette" aria-hidden="true"></div>
-    <canvas id="matrixCanvas" aria-hidden="true"></canvas>
-    <div class="glow-orb-crimson" aria-hidden="true"></div>
-    <div class="glow-orb-cyan" aria-hidden="true"></div>
+<div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm p-3 overflow-y-auto">
+ <div class="glass max-w-xl mx-auto my-5 p-5 sm:p-6">
+  <div class="flex justify-between items-center border-b border-white/10 pb-4 mb-5"><div><h3 class="display font-bold">ADMIN <span class="text-[#ff1e38]">PANEL</span></h3><p class="text-xs text-slate-400 mt-1">Manage your website uploads</p></div><button onclick="closeAdmin()" class="w-9 h-9 rounded-lg bg-white/10"><i class="fa-solid fa-xmark"></i></button></div>
+  <form id="loginForm" class="space-y-3" onsubmit="login(event)">
+   <label class="text-xs text-slate-300">Admin Password</label><input id="password" type="password" class="field" required placeholder="Enter admin password">
+   <p id="loginError" class="text-xs text-red-400 hidden"></p><button class="btn btn-red w-full">Unlock Admin Panel</button>
+  </form>
+  <div id="dashboard" class="hidden space-y-5">
+   <form id="itemForm" class="space-y-3 border-b border-white/10 pb-5" onsubmit="saveItem(event)">
+    <input id="editId" type="hidden">
+    <div class="grid grid-cols-2 gap-3"><select id="type" class="field"><option value="App">App</option><option value="File">File</option></select><select id="brand" class="field"></select></div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><input id="title" class="field" required placeholder="App / File name"><input id="version" class="field" placeholder="Version (e.g. v2.4)"></div>
+    <label class="block text-xs text-slate-300">Select APK / ZIP / PDF / Image (optional if URL provided)</label><input id="upload" class="field text-xs" type="file" accept=".apk,.zip,.pdf,.txt,.json,.png,.jpg,.jpeg,.webp">
+    <input id="externalUrl" class="field" type="url" placeholder="Optional external download URL (https://...)">
+    <textarea id="description" class="field" rows="3" required placeholder="Short description"></textarea>
+    <p class="text-[11px] text-amber-300">File uploads are stored in your Cloudflare R2 bucket. Check your Cloudflare usage and billing limits.</p>
+    <button id="saveButton" class="btn btn-cyan w-full">Publish &amp; Sync</button>
+    <button type="button" id="cancelEdit" class="hidden btn w-full text-slate-200" onclick="resetForm()">Cancel Edit</button>
+   </form>
+   <div class="border-b border-white/10 pb-5"><div class="flex items-center justify-between mb-3"><h4 class="text-xs font-bold tracking-wider text-slate-300">MANAGE LIVE ITEMS</h4><button type="button" onclick="logout()" class="text-xs bg-white/10 rounded-lg px-3 py-2">Logout</button></div><div id="manageList" class="space-y-2 max-h-64 overflow-y-auto text-sm"></div></div>
+   <div class="rounded-xl bg-black/40 border border-white/10 p-3 space-y-2"><div class="flex justify-between gap-2"><h4 class="text-xs font-bold text-[#00ff66]">WORKER CONNECTION</h4><span id="workerStatus" class="text-[11px] text-[#00ff66]">Default connected</span></div><input id="workerInput" class="field text-xs" type="url" placeholder="Cloudflare Worker URL"><div class="flex flex-wrap gap-2"><button type="button" onclick="saveWorkerUrl()" class="btn text-xs border-[#00ff66] text-[#00ff66]">Save Worker URL</button><button type="button" onclick="exportJson()" class="btn text-xs">Export items.json</button></div></div>
+  </div>
+ </div>
+</div>
+<div id="toast" class="hidden glass px-4 py-3 text-sm"><span id="toastText"></span></div>
 
-    <header class="sticky top-0 z-40 bg-[#050507]/85 backdrop-blur-xl border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 gap-3">
-                <a href="#top" class="flex items-center gap-2.5 group shrink-0 py-1">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#ff1e38] to-[#00f0ff] p-[1.5px]">
-                        <div class="w-full h-full rounded-[10px] bg-[#050507] flex items-center justify-center">
-                            <i class="fa-solid fa-fire text-[#ff1e38] text-sm"></i>
-                        </div>
-                    </div>
-                    <span class="font-display font-black text-base sm:text-lg tracking-wider text-white">
-                        KING DULA <span class="text-[#ff1e38]">2M</span>
-                    </span>
-                </a>
-
-                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
-                    <a href="#appsSection" class="hover:text-[#00f0ff] transition-colors py-2">Apps</a>
-                    <a href="#filesSection" class="hover:text-[#ff1e38] transition-colors py-2">Files</a>
-                    <a href="#socials" class="hover:text-[#00ff66] transition-colors py-2">Socials</a>
-                </nav>
-
-                <button type="button" onclick="openAdminModal()"
-                    class="relative z-10 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-[#ff1e38]/25 border border-white/15 hover:border-[#ff1e38]/65 text-white text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer">
-                    <i class="fa-solid fa-lock text-[#ff1e38] text-xs"></i>
-                    <span>Admin</span>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <main id="top" class="flex-grow relative z-10">
-        <section class="relative w-full overflow-hidden border-b border-white/10">
-            <div class="absolute inset-0 bg-gradient-to-br from-[#0b0d14] via-[#15080d] to-[#050507] pointer-events-none z-0">
-                <img src="./banner.webp" alt="KING DULA 2M Banner" class="w-full h-full object-cover object-center opacity-50" onerror="this.style.display='none';">
-            </div>
-            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center">
-                <h1 class="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-wider text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.95)]">
-                    KING DULA <span class="text-[#ff1e38]">2M</span>
-                </h1>
-                <p class="font-gaming text-lg sm:text-2xl text-slate-100 mt-4 drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
-                    Free Fire Optimization <span class="text-[#ff1e38]">KING DULA APP</span>
-                </p>
-            </div>
-        </section>
-
-        <section id="downloads" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6 space-y-5">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div role="tablist" class="inline-flex p-1 rounded-xl bg-white/5 border border-white/10 self-start">
-                    <button type="button" data-tab="ALL" onclick="setTab('ALL')"
-                        class="filter-tab-btn px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold bg-[#ff1e38] text-white shadow-[0_0_14px_rgba(255,30,56,0.4)] transition-all cursor-pointer">
-                        ALL
-                    </button>
-                    <button type="button" data-tab="App" onclick="setTab('App')"
-                        class="filter-tab-btn px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all cursor-pointer">
-                        APPS
-                    </button>
-                    <button type="button" data-tab="File" onclick="setTab('File')"
-                        class="filter-tab-btn px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all cursor-pointer">
-                        FILES
-                    </button>
-                </div>
-
-                <input type="search" id="searchInput" oninput="renderContent()" placeholder="Search apps, configs, brand..."
-                    class="w-full md:w-96 px-4 py-2.5 rounded-xl bg-[#0c0e16]/90 border border-white/15 text-white text-sm focus:outline-none focus:border-[#00f0ff]">
-            </div>
-
-            <div id="brandFilters" class="flex gap-2 overflow-x-auto no-scrollbar pb-2"></div>
-        </section>
-
-        <section id="appsSection" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
-                <h2 class="font-display font-bold text-lg sm:text-xl text-white">CUSTOM <span class="text-[#00f0ff]">APPS</span></h2>
-                <span id="appsCountBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-[#00f0ff]/12 text-[#00f0ff] border border-[#00f0ff]/30">0</span>
-            </div>
-            <div id="appsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-            <div id="appsEmpty" class="hidden glass-card p-10 text-center text-slate-400">No apps match.</div>
-        </section>
-
-        <section id="filesSection" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
-                <h2 class="font-display font-bold text-lg sm:text-xl text-white">CONFIG <span class="text-[#ff1e38]">FILES</span></h2>
-                <span id="filesCountBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-[#ff1e38]/12 text-[#ff1e38] border border-[#ff1e38]/30">0</span>
-            </div>
-            <div id="filesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-            <div id="filesEmpty" class="hidden glass-card p-10 text-center text-slate-400">No files match.</div>
-        </section>
-    </main>
-
-    <footer id="socials" class="relative z-10 border-t border-white/10 bg-[#050507]/90 mt-8 py-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p class="text-xs text-slate-500">© <span id="year">2026</span> KING DULA 2M.</p>
-            <div class="flex items-center gap-3">
-                <a href="https://www.youtube.com/@king_dula_2m" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-[#ff1e38]"><i class="fa-brands fa-youtube text-xl"></i></a>
-                <a href="https://www.tiktok.com/@kingdula2m" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-[#00f0ff]"><i class="fa-brands fa-tiktok text-lg"></i></a>
-                <a href="https://wa.me/94787535242" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-[#00ff66]"><i class="fa-brands fa-whatsapp text-xl"></i></a>
-            </div>
-        </div>
-    </footer>
-
-    <!-- ADMIN MODAL -->
-    <div id="adminModal" onclick="handleModalBackdropClick(event)"
-        class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-        <div class="glass-card w-full max-w-lg p-6 border border-white/15 my-auto shadow-2xl">
-            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
-                <div>
-                    <h3 class="font-display font-bold text-lg text-white">ADMIN <span class="text-[#ff1e38]">PANEL</span></h3>
-                    <p id="adminSub" class="text-xs text-slate-400 mt-0.5">Login to manage Apps &amp; Files</p>
-                </div>
-                <button type="button" onclick="closeAdminModal()" class="w-9 h-9 rounded-lg bg-white/5 text-slate-300 hover:text-white cursor-pointer">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <!-- Login Form -->
-            <form id="loginForm" onsubmit="handleAdminLogin(event)" class="space-y-4">
-                <div>
-                    <label for="adminPwdInput" class="block text-xs text-slate-300 mb-1.5">Admin Password</label>
-                    <input type="password" id="adminPwdInput" required placeholder="Enter admin password"
-                        class="w-full px-4 py-2.5 rounded-xl bg-[#050507] border border-white/15 text-white text-sm focus:outline-none focus:border-[#ff1e38]">
-                    <p id="loginErr" class="hidden text-xs text-[#ff1e38] mt-1.5">Incorrect password.</p>
-                </div>
-                <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#ff1e38] to-[#d90f2b] text-white font-semibold text-sm cursor-pointer">
-                    Unlock Admin Panel
-                </button>
-            </form>
-
-            <!-- Dashboard -->
-            <div id="adminDashboardView" class="hidden space-y-5">
-                <!-- 1. Add / Edit Item -->
-                <form id="itemForm" onsubmit="handleItemSubmit(event)" class="space-y-3 border-b border-white/10 pb-5">
-                    <input type="hidden" id="editItemId">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <select id="itemType" class="px-3 py-2.5 rounded-lg bg-[#0c0e16] border border-white/15 text-white text-sm">
-                            <option value="App">App</option>
-                            <option value="File">File</option>
-                        </select>
-                        <select id="itemBrand" class="px-3 py-2.5 rounded-lg bg-[#0c0e16] border border-white/15 text-white text-sm"></select>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <input type="text" id="itemTitle" required placeholder="Title"
-                            class="px-3 py-2.5 rounded-lg bg-[#0c0e16] border border-white/15 text-white text-sm">
-                        <input type="text" id="itemVersion" placeholder="Version (e.g. v2.4)"
-                            class="px-3 py-2.5 rounded-lg bg-[#0c0e16] border border-white/15 text-white text-sm">
-                    </div>
-                    <input type="file" id="itemFile" accept=".apk,.zip,.pdf,.txt,.json,.png,.jpg,.webp" class="w-full px-3 py-2 rounded-lg bg-[#0c0e16] border border-white/15 text-slate-300 text-xs">
-                    <p class="text-[11px] text-amber-300">Free GitHub storage limit: 8 MB per uploaded file. APK / ZIP / PDF supported.</p>
-                    <input type="url" id="itemUrl" placeholder="Optional external URL"
-                        class="w-full px-3 py-2.5 rounded-lg bg-[#0c0e16] border border-white/15 text-white text-sm">
-                    <textarea id="itemDesc" rows="2" required placeholder="Short description"
-                        class="w-full px-3 py-2.5 rounded-lg bg-[#0c0e16] border border-white/15 text-white text-sm"></textarea>
-                    <button type="submit" id="submitItemBtn"
-                        class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#00f0ff] to-[#0099ff] text-[#050507] font-bold text-sm cursor-pointer">
-                        Publish &amp; Sync
-                    </button>
-                </form>
-
-                <!-- 2. Manage Items -->
-                <div class="space-y-2 border-b border-white/10 pb-5">
-                    <div class="flex items-center justify-between">
-                        <h4 class="text-xs font-semibold uppercase text-slate-300">Manage Live Items</h4>
-                        <button type="button" onclick="handleLogout()" class="px-3 py-1 rounded-lg bg-white/5 text-xs text-slate-300 cursor-pointer">Logout</button>
-                    </div>
-                    <div id="adminItemsList" class="space-y-2 max-h-52 overflow-y-auto"></div>
-                </div>
-
-                <!-- 3. Worker Connection Settings (Bottom) -->
-                <div class="p-3.5 rounded-xl bg-[#050507]/85 border border-white/10 space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <h4 class="text-xs font-semibold uppercase tracking-wider text-[#00ff66]">
-                            <i class="fa-solid fa-shield-halved mr-1"></i>Worker Connection Settings
-                        </h4>
-                        <span id="ghSyncStatus" class="text-[11px] text-amber-400">Not configured</span>
-                    </div>
-                    <input type="url" id="ghProxyUrl" placeholder="Worker API URL (https://...workers.dev)"
-                        class="w-full px-3 py-2 rounded-lg bg-[#0c0e16] border border-white/15 text-white text-xs">
-                    <div class="flex items-center justify-between gap-2">
-                        <button type="button" onclick="saveSyncConfig()"
-                            class="px-3 py-1.5 rounded-lg bg-[#00ff66]/15 border border-[#00ff66]/40 text-[#00ff66] text-xs font-semibold cursor-pointer">
-                            Save Worker URL
-                        </button>
-                        <button type="button" onclick="downloadItemsJson()"
-                            class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-slate-200 text-xs cursor-pointer">
-                            Export items.json
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-[#0c0e16]/95 border border-[#00ff66]/60 text-white text-xs font-medium pointer-events-none">
-        <span id="toastMsg">Saved!</span>
-    </div>
-
-    <script>
-const STORAGE_KEY = 'king_dula_2m_items';
-const CFG_KEY = 'king_dula_2m_worker_url';
-const PHONE_BRANDS = ['All Brands','ALL DEVICES','Samsung','Xiaomi / Redmi / Poco','Vivo','Oppo','Realme','Infinix','Tecno','Huawei / Honor','OnePlus','iPhone (iOS)','Universal'];
-let items = [], activeTab = 'ALL', activeBrand = 'All Brands', isAdminLoggedIn = false, adminToken = '';
-function workerUrl(){ return (localStorage.getItem(CFG_KEY)||'').trim().replace(/\/+$/,''); }
-function saveSyncConfig(){ const v=document.getElementById('ghProxyUrl').value.trim().replace(/\/+$/,''); localStorage.setItem(CFG_KEY,v); updateSyncBadge(); showToast('Worker URL saved'); loadItems().then(renderContent); }
-function updateSyncBadge(){ const el=document.getElementById('ghSyncStatus'); if(!el)return; const ok=!!workerUrl(); el.textContent=ok?'Worker URL saved':'Worker URL required'; el.className=ok?'text-[11px] text-[#00ff66]':'text-[11px] text-amber-400'; }
-function showToast(msg,isError=false){const t=document.getElementById('toast');document.getElementById('toastMsg').textContent=msg;t.style.borderColor=isError?'rgba(255,30,56,.7)':'rgba(0,255,102,.7)';t.classList.remove('hidden');clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>t.classList.add('hidden'),3200);}
-function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));}
-async function api(path, options={}){const base=workerUrl();if(!base)throw new Error('Worker URL එක Save කරන්න.');const headers={...(options.headers||{})};if(adminToken)headers.Authorization='Bearer '+adminToken;const res=await fetch(base+path,{...options,headers});const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||('Request failed: '+res.status));return data;}
-async function loadItems(){const base=workerUrl();if(base){try{const d=await api('/api/items');items=Array.isArray(d.items)?d.items:[];localStorage.setItem(STORAGE_KEY,JSON.stringify(items));return;}catch(e){console.warn('Worker list unavailable:',e.message);}}
- try{const r=await fetch('./data/items.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const d=await r.json();if(Array.isArray(d)){items=d;localStorage.setItem(STORAGE_KEY,JSON.stringify(items));return;}}}catch(e){}
- try{items=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]')}catch(e){items=[];}}
-function initBrands(){const bar=document.getElementById('brandFilters'),sel=document.getElementById('itemBrand');bar.innerHTML='';sel.innerHTML='';PHONE_BRANDS.forEach(b=>{const btn=document.createElement('button');btn.type='button';btn.textContent=b;btn.className='shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold border border-white/15 '+(b===activeBrand?'bg-[#00f0ff] text-[#050507]':'bg-white/5 text-slate-300');btn.onclick=()=>{activeBrand=b;initBrands();renderContent();};bar.appendChild(btn);const o=document.createElement('option');o.value=b;o.textContent=b;sel.appendChild(o);});}
-function setTab(tab){activeTab=tab;document.querySelectorAll('.filter-tab-btn').forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle('bg-[#ff1e38]',on);b.classList.toggle('text-white',on);b.classList.toggle('text-slate-300',!on);});renderContent();}
-function renderContent(){const q=(document.getElementById('searchInput')?.value||'').trim().toLowerCase();const match=i=>{const b=i.brand||'Universal';const brandOk=activeBrand==='All Brands'||activeBrand==='ALL DEVICES'||b===activeBrand||b==='ALL DEVICES';const qOk=!q||[i.title,i.desc,i.brand,i.version].some(v=>String(v||'').toLowerCase().includes(q));return brandOk&&qOk;};const apps=items.filter(i=>i.type==='App'&&match(i)),files=items.filter(i=>i.type==='File'&&match(i));document.getElementById('appsCountBadge').textContent=apps.length;document.getElementById('filesCountBadge').textContent=files.length;const draw=(gridId,emptyId,list,isApp)=>{const grid=document.getElementById(gridId);grid.innerHTML='';document.getElementById(emptyId).classList.toggle('hidden',list.length>0);list.forEach(item=>{const el=document.createElement('article');el.className='glass-card p-5 flex flex-col h-full '+(isApp?'glass-card-app':'');const link=/^https:\/\//i.test(item.url||'')?item.url:'#';el.innerHTML=`<div class="flex items-center justify-between text-xs mb-3"><span class="px-2.5 py-1 rounded-md border ${isApp?'text-[#00f0ff] border-[#00f0ff]/35':'text-[#ff1e38] border-[#ff1e38]/35'}">${escapeHtml(item.type)}</span><span class="text-slate-400">${escapeHtml(item.brand||'Universal')}</span></div><h3 class="font-gaming font-bold text-xl text-white">${escapeHtml(item.title)}</h3><p class="text-xs text-[#ffd21a] mt-1">${escapeHtml(item.version||'')}</p><p class="text-sm text-slate-300 my-3 flex-grow">${escapeHtml(item.desc||'')}</p><a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" ${link==='#'?'aria-disabled="true"':''} class="mt-auto w-full py-2.5 rounded-xl text-center text-sm font-semibold border ${isApp?'text-[#00f0ff] border-[#00f0ff]/45 hover:bg-[#00f0ff] hover:text-[#050507]':'text-[#ff1e38] border-[#ff1e38]/45 hover:bg-[#ff1e38] hover:text-white'}">Download</a>`;grid.appendChild(el);});};draw('appsGrid','appsEmpty',activeTab==='File'?[]:apps,true);draw('filesGrid','filesEmpty',activeTab==='App'?[]:files,false);document.getElementById('appsSection').classList.toggle('hidden',activeTab==='File');document.getElementById('filesSection').classList.toggle('hidden',activeTab==='App');}
-function openAdminModal(){document.getElementById('adminModal').classList.remove('hidden');document.getElementById('loginForm').classList.toggle('hidden',isAdminLoggedIn);document.getElementById('adminDashboardView').classList.toggle('hidden',!isAdminLoggedIn);document.getElementById('ghProxyUrl').value=workerUrl();updateSyncBadge();if(isAdminLoggedIn)renderAdminList();}
-function closeAdminModal(){document.getElementById('adminModal').classList.add('hidden');}
-function handleModalBackdropClick(e){if(e.target.id==='adminModal')closeAdminModal();}
-async function handleAdminLogin(e){e.preventDefault();try{const password=document.getElementById('adminPwdInput').value;const d=await api('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password})});adminToken=d.token;isAdminLoggedIn=true;document.getElementById('adminPwdInput').value='';document.getElementById('loginErr').classList.add('hidden');openAdminModal();showToast('Admin login successful');}catch(err){document.getElementById('loginErr').textContent=err.message;document.getElementById('loginErr').classList.remove('hidden');}}
-function handleLogout(){isAdminLoggedIn=false;adminToken='';document.getElementById('itemForm').reset();document.getElementById('editItemId').value='';openAdminModal();}
-async function handleItemSubmit(e){e.preventDefault();if(!isAdminLoggedIn)return;const editId=document.getElementById('editItemId').value;const file=document.getElementById('itemFile').files[0];try{if(editId){if(file)throw new Error('Edit කරන විට අලුත් file එකක් තෝරන්න එපා. මුලින් item එක Delete කර නැවත Upload කරන්න.');await api('/api/items/'+encodeURIComponent(editId),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:document.getElementById('itemType').value,brand:document.getElementById('itemBrand').value,title:document.getElementById('itemTitle').value.trim(),version:document.getElementById('itemVersion').value.trim(),desc:document.getElementById('itemDesc').value.trim(),url:document.getElementById('itemUrl').value.trim()})});showToast('Item updated');}else{const fd=new FormData();fd.append('type',document.getElementById('itemType').value);fd.append('brand',document.getElementById('itemBrand').value);fd.append('title',document.getElementById('itemTitle').value.trim());fd.append('version',document.getElementById('itemVersion').value.trim());fd.append('desc',document.getElementById('itemDesc').value.trim());fd.append('url',document.getElementById('itemUrl').value.trim());if(file)fd.append('file',file);await api('/api/items',{method:'POST',body:fd});showToast('Published to website');}document.getElementById('itemForm').reset();document.getElementById('editItemId').value='';document.getElementById('submitItemBtn').textContent='Publish & Sync';await loadItems();renderContent();renderAdminList();}catch(err){showToast(err.message,true);}}
-function renderAdminList(){const list=document.getElementById('adminItemsList');list.innerHTML='';if(!items.length){list.textContent='No items uploaded yet.';return;}items.forEach(item=>{const row=document.createElement('div');row.className='flex items-center justify-between gap-2 p-2.5 rounded-lg bg-[#050507] border border-white/10';row.innerHTML=`<div class="min-w-0 truncate text-sm text-white">${escapeHtml(item.title)} <span class="text-xs text-slate-400">(${escapeHtml(item.type)})</span></div><div class="flex gap-1.5 shrink-0"><button type="button" class="px-2 py-1 rounded bg-[#00f0ff]/15 text-[#00f0ff] text-xs" data-edit="${escapeHtml(item.id)}">Edit</button><button type="button" class="px-2 py-1 rounded bg-[#ff1e38]/15 text-[#ff1e38] text-xs" data-del="${escapeHtml(item.id)}">Delete</button></div>`;list.appendChild(row);});list.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{const it=items.find(x=>x.id===b.dataset.edit);if(!it)return;document.getElementById('editItemId').value=it.id;document.getElementById('itemType').value=it.type;document.getElementById('itemBrand').value=it.brand||'Universal';document.getElementById('itemTitle').value=it.title||'';document.getElementById('itemVersion').value=it.version||'';document.getElementById('itemUrl').value=it.url||'';document.getElementById('itemDesc').value=it.desc||'';document.getElementById('itemFile').value='';document.getElementById('submitItemBtn').textContent='Save Changes';});list.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{const id=b.dataset.del;if(!confirm('මෙම item එක සහ එහි GitHub file එක සම්පූර්ණයෙන්ම Delete කරන්නද?'))return;try{await api('/api/items/'+encodeURIComponent(id),{method:'DELETE'});await loadItems();renderContent();renderAdminList();showToast('Item and stored file deleted');}catch(err){showToast(err.message,true);}});}
-function downloadItemsJson(){const blob=new Blob([JSON.stringify(items,null,2)],{type:'application/json'});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download='items.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1200);}
-document.addEventListener('DOMContentLoaded',async()=>{document.getElementById('year').textContent=new Date().getFullYear();initBrands();await loadItems();setTab('ALL');updateSyncBadge();});
-
+<script>
+const DEFAULT_WORKER_URL='https://wispy-hat-5365.dulanthikshana9.workers.dev';
+const WORKER_KEY='king_dula_2m_worker_url', CACHE_KEY='king_dula_2m_items';
+const BRANDS=['All Brands','ALL DEVICES','Samsung','Xiaomi / Redmi / Poco','Vivo','Oppo','Realme','Infinix','Tecno','Huawei / Honor','OnePlus','iPhone (iOS)','Universal'];
+let items=[],tab='ALL',brand='All Brands',token='',loggedIn=false;
+const $=id=>document.getElementById(id);
+function workerUrl(){return (localStorage.getItem(WORKER_KEY)||DEFAULT_WORKER_URL).trim().replace(/\/+$/,'');}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function toast(message,error=false){$('toastText').textContent=message;$('toast').classList.remove('hidden');$('toast').style.borderColor=error?'#ff1e38':'#00ff66';setTimeout(()=>$('toast').classList.add('hidden'),3000);}
+async function api(path,options={}){const headers={...(options.headers||{})};if(token)headers.Authorization='Bearer '+token;const response=await fetch(workerUrl()+path,{...options,headers});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||'Request failed ('+response.status+')');return data;}
+async function loadItems(){try{const data=await api('/api/items');items=Array.isArray(data.items)?data.items:[];localStorage.setItem(CACHE_KEY,JSON.stringify(items));}catch(error){console.warn(error);try{const response=await fetch('./data/items.json?ts='+Date.now(),{cache:'no-store'});if(response.ok){const data=await response.json();items=Array.isArray(data)?data:[];return;}items=JSON.parse(localStorage.getItem(CACHE_KEY)||'[]');}catch(e){try{items=JSON.parse(localStorage.getItem(CACHE_KEY)||'[]')}catch(x){items=[];}}}}
+function initFilters(){const area=$('brands');area.innerHTML='';const select=$('brand');select.innerHTML='';BRANDS.slice(1).forEach(name=>{const option=document.createElement('option');option.value=name;option.textContent=name;select.appendChild(option);});BRANDS.forEach(name=>{const button=document.createElement('button');button.className='pill '+(brand===name?'active':'');button.textContent=name;button.onclick=()=>{brand=name;initFilters();render();};area.appendChild(button);});}
+function setTab(value){tab=value;document.querySelectorAll('.tab').forEach(button=>button.classList.toggle('active',button.dataset.tab===value));render();}
+function downloadLink(item){if(item.fileUrl)return item.fileUrl;if(item.downloadUrl)return item.downloadUrl;if(item.fileKey)return workerUrl()+'/files/'+encodeURIComponent(item.fileKey);if(item.key)return workerUrl()+'/files/'+encodeURIComponent(item.key);if(item.url&&/^https?:\/\//i.test(item.url))return item.url;return '';}
+function makeCard(item){const isApp=item.type==='App',link=downloadLink(item),node=document.createElement('article');node.className='glass card p-5 flex flex-col min-h-64';node.innerHTML=`<div class="flex justify-between items-center text-xs mb-4"><span class="rounded-md px-2.5 py-1 border ${isApp?'text-[#00f0ff] border-[#00f0ff66]':'text-[#ff5265] border-[#ff1e3866]'}">${safe(item.type||'Item')}</span><span class="text-slate-400">${safe(item.brand||'Universal')}</span></div><h3 class="gaming text-2xl font-bold text-white">${safe(item.title)}</h3><p class="text-xs text-amber-300 mt-1">${safe(item.version||'')}</p><p class="text-sm text-slate-300 leading-relaxed my-4 flex-1">${safe(item.desc||item.description||'')}</p>${link?`<a class="btn text-center ${isApp?'border-[#00f0ff88] text-[#00f0ff] hover:bg-[#00f0ff] hover:text-black':'border-[#ff1e3888] text-[#ff5265] hover:bg-[#ff1e38] hover:text-white'}" href="${safe(link)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download mr-2"></i>Download</a>`:'<span class="text-xs text-slate-500 text-center border border-white/10 rounded-xl py-2">Download link not available</span>'}`;return node;}
+function render(){const query=$('search').value.trim().toLowerCase();const matches=item=>{const b=item.brand||'Universal';const brandOK=brand==='All Brands'||brand==='ALL DEVICES'||b===brand||b==='ALL DEVICES';const text=[item.title,item.desc,item.description,item.brand,item.version].join(' ').toLowerCase();return brandOK&&(!query||text.includes(query));};const apps=items.filter(x=>x.type==='App'&&matches(x)),files=items.filter(x=>x.type==='File'&&matches(x));$('appsCount').textContent=apps.length;$('filesCount').textContent=files.length;[['appsGrid','appsEmpty',apps],['filesGrid','filesEmpty',files]].forEach(([grid,empty,list])=>{const target=$(grid);target.innerHTML='';list.forEach(item=>target.appendChild(makeCard(item)));$(empty).classList.toggle('hidden',list.length>0);});$('appsSection').classList.toggle('hidden',tab==='File');$('filesSection').classList.toggle('hidden',tab==='App');if(tab==='ALL'){$('appsSection').classList.remove('hidden');$('filesSection').classList.remove('hidden');}}
+function openAdmin(){$('adminModal').classList.remove('hidden');$('loginForm').classList.toggle('hidden',loggedIn);$('dashboard').classList.toggle('hidden',!loggedIn);$('workerInput').value=workerUrl();$('workerStatus').textContent='Worker URL ready';if(loggedIn)renderManage();}
+function closeAdmin(){$('adminModal').classList.add('hidden');}
+async function login(event){event.preventDefault();$('loginError').classList.add('hidden');try{const result=await api('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('password').value})});if(!result.token)throw new Error('Login response did not include a token');token=result.token;loggedIn=true;$('password').value='';openAdmin();toast('Admin login successful');}catch(error){$('loginError').textContent=error.message;$('loginError').classList.remove('hidden');}}
+function logout(){loggedIn=false;token='';resetForm();openAdmin();}
+function saveWorkerUrl(){const value=$('workerInput').value.trim().replace(/\/+$/,'');if(!value){toast('Worker URL cannot be empty',true);return;}try{new URL(value);localStorage.setItem(WORKER_KEY,value);toast('Worker URL saved on this device');loadItems().then(render);}catch(e){toast('Enter a valid HTTPS Worker URL',true);}}
+function resetForm(){$('itemForm').reset();$('editId').value='';$('saveButton').textContent='Publish & Sync';$('cancelEdit').classList.add('hidden');}
+async function saveItem(event){event.preventDefault();if(!loggedIn)return;const id=$('editId').value,file=$('upload').files[0];try{if(id){const payload={type:$('type').value,brand:$('brand').value,title:$('title').value.trim(),version:$('version').value.trim(),desc:$('description').value.trim(),url:$('externalUrl').value.trim()};if(file)throw new Error('For file replacement, delete this item and upload it again.');await api('/api/items/'+encodeURIComponent(id),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});toast('Item updated');}else{if(!file&&!$('externalUrl').value.trim())throw new Error('Choose a file or enter an external download URL.');const form=new FormData();form.append('type',$('type').value);form.append('brand',$('brand').value);form.append('title',$('title').value.trim());form.append('version',$('version').value.trim());form.append('desc',$('description').value.trim());form.append('url',$('externalUrl').value.trim());if(file)form.append('file',file);await api('/api/items',{method:'POST',body:form});toast('Published successfully');}resetForm();await loadItems();render();renderManage();}catch(error){toast(error.message,true);}}
+function renderManage(){const list=$('manageList');list.innerHTML='';if(!items.length){list.textContent='No items uploaded yet.';return;}items.forEach(item=>{const row=document.createElement('div');row.className='flex items-center justify-between gap-2 bg-black/40 border border-white/10 rounded-lg p-2';row.innerHTML=`<span class="truncate">${safe(item.title)} <small class="text-slate-500">(${safe(item.type)})</small></span><span class="flex gap-1 shrink-0"><button class="rounded bg-cyan-400/15 text-cyan-300 px-2 py-1 text-xs" data-edit="${safe(item.id)}">Edit</button><button class="rounded bg-red-500/15 text-red-300 px-2 py-1 text-xs" data-delete="${safe(item.id)}">Delete</button></span>`;list.appendChild(row);});list.querySelectorAll('[data-edit]').forEach(button=>button.onclick=()=>{const item=items.find(x=>String(x.id)===button.dataset.edit);if(!item)return;$('editId').value=item.id;$('type').value=item.type||'App';$('brand').value=item.brand||'Universal';$('title').value=item.title||'';$('version').value=item.version||'';$('description').value=item.desc||item.description||'';$('externalUrl').value=item.url||'';$('upload').value='';$('saveButton').textContent='Save Changes';$('cancelEdit').classList.remove('hidden');$('itemForm').scrollIntoView({behavior:'smooth',block:'start'});});list.querySelectorAll('[data-delete]').forEach(button=>button.onclick=async()=>{if(!confirm('Delete this item and its stored file?'))return;try{await api('/api/items/'+encodeURIComponent(button.dataset.delete),{method:'DELETE'});await loadItems();render();renderManage();toast('Item deleted');}catch(error){toast(error.message,true);}});}
+function exportJson(){const blob=new Blob([JSON.stringify(items,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='items.json';a.click();URL.revokeObjectURL(url);}
+function startMatrix(){const canvas=$('matrix'),ctx=canvas.getContext('2d');let width,height,drops=[];function resize(){width=canvas.width=innerWidth;height=canvas.height=innerHeight;drops=Array(Math.ceil(width/18)).fill(1);}resize();addEventListener('resize',resize);function draw(){ctx.fillStyle='rgba(5,5,7,.08)';ctx.fillRect(0,0,width,height);ctx.fillStyle='#00ff66';ctx.font='14px monospace';drops.forEach((y,i)=>{ctx.fillText(Math.random()>.5?'1':'0',i*18,y*18);if(y*18>height&&Math.random()>.975)drops[i]=0;drops[i]++;});requestAnimationFrame(draw);}draw();}
+$('year').textContent=new Date().getFullYear();initFilters();startMatrix();loadItems().then(render);
+$('adminModal').addEventListener('click',event=>{if(event.target===$('adminModal'))closeAdmin();});
 </script>
 </body>
 </html>
